@@ -1,16 +1,63 @@
-# Python-generated files
+
+# Python cache and compiled files
 __pycache__/
-*.py[oc]
+*.py[cod]
+*$py.class
+
+# Build and distribution
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
+.eggs/
+.Python
 
 # Virtual environments
-.venv
+.venv/
+venv/
+env/
+ENV/
 
-
-# local purpose 
-chinook_rag
-
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+.envrc
+
+# Local database and generated data
+chinook_rag/
+*.sqlite3
+*.sqlite3-journal
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE and editor
+.idea/
+.vscode/
+
+# Logs and temporary files
+*.log
+tempCodeRunnerFile.py
+
+# Type checking and linting
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.pyre/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Package manager local files
+.pdm-python
+.pdm-build/
