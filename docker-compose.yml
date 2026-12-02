@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: chinook-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: chinook
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init/chinook.sql:/docker-entrypoint-initdb.d/01-chinook.sql:ro
+
+volumes:
+  postgres_data:

@@ -1,0 +1,51 @@
+
+[
+    {
+        "id": 1,
+        "question": "How many artists are there?",
+        "complexity": "simple",
+        "expected_tables": ["Artist"],
+        "expected_sql": "SELECT COUNT(*) FROM Artist",
+        "ordered": false
+    },
+    {
+        "id": 2,
+        "question": "How many albums are there?",
+        "complexity": "simple",
+        "expected_tables": ["Album"],
+        "expected_sql": "SELECT COUNT(*) FROM Album",
+        "ordered": false
+    },
+    {
+        "id": 3,
+        "question": "How many albums does each artist have?",
+        "complexity": "moderate",
+        "expected_tables": [
+            "Artist",
+            "Album"
+        ],
+        "expected_sql": "SELECT a.Name, COUNT(b.AlbumId) FROM Artist a LEFT JOIN Album b ON a.ArtistId = b.ArtistId GROUP BY a.ArtistId, a.Name",
+        "ordered": false
+    },
+    {
+        "id": 4,
+        "question": "What is the total sales revenue?",
+        "complexity": "moderate",
+        "expected_tables": ["InvoiceLine"],
+        "expected_sql": "SELECT SUM(UnitPrice * Quantity) FROM InvoiceLine",
+        "ordered": false
+    },
+    {
+        "id": 5,
+        "question": "Show the top 5 artists by sales revenue",
+        "complexity": "complex",
+        "expected_tables": [
+            "Artist",
+            "Album",
+            "Track",
+            "InvoiceLine"
+        ],
+        "expected_sql": "SELECT a.Name, SUM(il.UnitPrice * il.Quantity) AS revenue FROM Artist a JOIN Album b ON a.ArtistId = b.ArtistId JOIN Track t ON b.AlbumId = t.AlbumId JOIN InvoiceLine il ON t.TrackId = il.TrackId GROUP BY a.ArtistId, a.Name ORDER BY revenue DESC, a.Name ASC LIMIT 5",
+        "ordered": true
+    }
+]

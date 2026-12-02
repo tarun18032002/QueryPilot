@@ -1,0 +1,9 @@
+langchain
+langchain-openai
+langgraph
+pydantic
+python-dotenv
+typing-extensions
+llama-index
+qdrant-client
+llama-index-vector-stores-qdrant

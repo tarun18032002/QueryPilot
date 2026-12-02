@@ -1,0 +1,136 @@
+
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv(".env")
+
+
+# --------------------------------------------------
+# OPENAI EMBEDDING CONFIGURATION
+# --------------------------------------------------
+
+EMBEDDING_MODEL = os.getenv(
+    "EMBEDDING_MODEL",
+    "text-embedding-3-small"
+)
+
+EMBEDDING_DIMENSION = int(
+    os.getenv("EMBEDDING_DIMENSION", "1536")
+)
+
+
+# --------------------------------------------------
+# QDRANT CONFIGURATION
+# --------------------------------------------------
+
+COLLECTION_NAME = "chinook_db"
+
+DENSE_VECTOR_NAME = "text-dense"
+
+SPARSE_VECTOR_NAME = "text-sparse"
+
+SPARSE_MODEL = "Qdrant/bm25"
+
+BATCH_SIZE = 32
+
+
+# --------------------------------------------------
+# HYBRID RETRIEVAL CONFIGURATION
+# --------------------------------------------------
+
+DENSE_TOP_K = 20
+
+SPARSE_TOP_K = 20
+
+HYBRID_TOP_K = 10
+
+HYBRID_ALPHA = 0.5
+
+
+# --------------------------------------------------
+# CROSS-ENCODER RERANKING CONFIGURATION
+# --------------------------------------------------
+
+RERANKER_MODEL = "BAAI/bge-reranker-base"
+
+RERANKER_TOP_K = 5
+
+RERANKER_DEVICE = "cpu"
+
+
+
+
+LLM_MODEL = os.getenv("LLM_MODEL", "gpt-6-luna")
+
+REASONING_EFFORT = os.getenv(
+    "REASONING_EFFORT",
+    "low"
+)
+
+
+# -----------------------------------------
+# POSTGRESQL CONFIGURATION
+# -----------------------------------------
+
+DATABASE_HOST = os.getenv(
+    "DATABASE_HOST", "localhost"
+)
+
+DATABASE_PORT = int(
+    os.getenv("DATABASE_PORT", "5432")
+)
+
+DATABASE_NAME = os.getenv(
+    "DATABASE_NAME", "chinook"
+)
+
+DATABASE_USER = os.getenv(
+    "DATABASE_USER"
+)
+
+DATABASE_PASSWORD = os.getenv(
+    "DATABASE_PASSWORD"
+)
+
+DATABASE_DIALECT = os.getenv(
+    "DATABASE_DIALECT", "postgresql"
+)
+
+DATABASE_SCHEMA = os.getenv(
+    "DATABASE_SCHEMA", "public"
+)
+
+
+# -----------------------------------------
+# CONNECTION CONFIGURATION
+# -----------------------------------------
+
+DATABASE_CONNECT_TIMEOUT = int(
+    os.getenv("DATABASE_CONNECT_TIMEOUT", "10")
+)
+
+DB_POOL_SIZE = int(
+    os.getenv("DB_POOL_SIZE", "5")
+)
+
+DB_MAX_OVERFLOW = int(
+    os.getenv("DB_MAX_OVERFLOW", "5")
+)
+
+
+# -----------------------------------------
+# SQL EXECUTION CONFIGURATION
+# -----------------------------------------
+
+MAX_RESULT_ROWS = int(
+    os.getenv("MAX_RESULT_ROWS", "100")
+)
+
+QUERY_TIMEOUT_SECONDS = int(
+    os.getenv("QUERY_TIMEOUT_SECONDS", "10")
+)
+
+MAX_RETRIEVAL_RETRIES = int(
+    os.getenv("MAX_RETRIEVAL_RETRIES", "2")
+)
