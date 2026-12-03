@@ -1,0 +1,44 @@
+[
+  {
+    "id": "CONV_001",
+    "turns": [
+      {
+        "question": "Show the first five artists by ID, returning ID and name",
+        "expected_sql": "SELECT artist_id,name FROM artist ORDER BY artist_id LIMIT 5",
+        "column_kinds": [
+          "numeric",
+          "text"
+        ],
+        "ordered_result": true
+      },
+      {
+        "question": "Show only the first three instead",
+        "expected_sql": "SELECT artist_id,name FROM artist ORDER BY artist_id LIMIT 3",
+        "column_kinds": [
+          "numeric",
+          "text"
+        ],
+        "ordered_result": true
+      }
+    ]
+  },
+  {
+    "id": "CONV_002",
+    "turns": [
+      {
+        "question": "Count customers in USA",
+        "expected_sql": "SELECT COUNT(*) FROM customer WHERE country='USA'",
+        "column_kinds": [
+          "numeric"
+        ]
+      },
+      {
+        "question": "What about Canada instead?",
+        "expected_sql": "SELECT COUNT(*) FROM customer WHERE country='Canada'",
+        "column_kinds": [
+          "numeric"
+        ]
+      }
+    ]
+  }
+]

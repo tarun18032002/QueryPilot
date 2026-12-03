@@ -1,0 +1,790 @@
+[
+  {
+    "id": "QP_001",
+    "question": "How many artists are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Artist"
+    ],
+    "expected_tables": [
+      "artist"
+    ],
+    "relevant_documents": [
+      "artist"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM artist",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_002",
+    "question": "How many albums are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Album"
+    ],
+    "expected_tables": [
+      "album"
+    ],
+    "relevant_documents": [
+      "album"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM album",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_003",
+    "question": "How many tracks are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Track"
+    ],
+    "expected_tables": [
+      "track"
+    ],
+    "relevant_documents": [
+      "track"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM track",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_004",
+    "question": "How many genres are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Genre"
+    ],
+    "expected_tables": [
+      "genre"
+    ],
+    "relevant_documents": [
+      "genre"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM genre",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_005",
+    "question": "How many customers are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Customer"
+    ],
+    "expected_tables": [
+      "customer"
+    ],
+    "relevant_documents": [
+      "customer"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM customer",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_006",
+    "question": "How many employees are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Employee"
+    ],
+    "expected_tables": [
+      "employee"
+    ],
+    "relevant_documents": [
+      "employee"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM employee",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_007",
+    "question": "How many invoices are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Invoice"
+    ],
+    "expected_tables": [
+      "invoice"
+    ],
+    "relevant_documents": [
+      "invoice"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM invoice",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_008",
+    "question": "How many playlists are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Playlist"
+    ],
+    "expected_tables": [
+      "playlist"
+    ],
+    "relevant_documents": [
+      "playlist"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM playlist",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_009",
+    "question": "How many media types are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Media Type"
+    ],
+    "expected_tables": [
+      "media_type"
+    ],
+    "relevant_documents": [
+      "media_type"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM media_type",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_010",
+    "question": "How many invoice lines are there?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Invoice Line"
+    ],
+    "expected_tables": [
+      "invoice_line"
+    ],
+    "relevant_documents": [
+      "invoice_line"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM invoice_line",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_011",
+    "question": "Name of artist with ID 1?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Artist"
+    ],
+    "expected_tables": [
+      "artist"
+    ],
+    "relevant_documents": [
+      "artist"
+    ],
+    "expected_sql": "SELECT name FROM artist WHERE artist_id=1",
+    "column_kinds": [
+      "text"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_columns": [
+      "artist.name",
+      "artist.artist_id"
+    ]
+  },
+  {
+    "id": "QP_012",
+    "question": "Title of album with ID 1?",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Album"
+    ],
+    "expected_tables": [
+      "album"
+    ],
+    "relevant_documents": [
+      "album"
+    ],
+    "expected_sql": "SELECT title FROM album WHERE album_id=1",
+    "column_kinds": [
+      "text"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_columns": [
+      "album.title",
+      "album.album_id"
+    ]
+  },
+  {
+    "id": "QP_013",
+    "question": "Show the first five artists by ID returning artist ID and name",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Artist"
+    ],
+    "expected_tables": [
+      "artist"
+    ],
+    "relevant_documents": [
+      "artist"
+    ],
+    "expected_sql": "SELECT artist_id,name FROM artist ORDER BY artist_id LIMIT 5",
+    "column_kinds": [
+      "numeric",
+      "text"
+    ],
+    "ordered_result": true,
+    "difficulty": "LOW"
+  },
+  {
+    "id": "QP_014",
+    "question": "Show the first five albums by ID returning album ID and title",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Album"
+    ],
+    "expected_tables": [
+      "album"
+    ],
+    "relevant_documents": [
+      "album"
+    ],
+    "expected_sql": "SELECT album_id,title FROM album ORDER BY album_id LIMIT 5",
+    "column_kinds": [
+      "numeric",
+      "text"
+    ],
+    "ordered_result": true,
+    "difficulty": "LOW"
+  },
+  {
+    "id": "QP_015",
+    "question": "Total invoice amount",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Invoice"
+    ],
+    "expected_tables": [
+      "invoice"
+    ],
+    "relevant_documents": [
+      "invoice"
+    ],
+    "expected_sql": "SELECT SUM(total) FROM invoice",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "SUM"
+    ]
+  },
+  {
+    "id": "QP_016",
+    "question": "Average track duration in milliseconds",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Track"
+    ],
+    "expected_tables": [
+      "track"
+    ],
+    "relevant_documents": [
+      "track"
+    ],
+    "expected_sql": "SELECT AVG(milliseconds) FROM track",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "AVG"
+    ]
+  },
+  {
+    "id": "QP_017",
+    "question": "Maximum track duration in milliseconds",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Track"
+    ],
+    "expected_tables": [
+      "track"
+    ],
+    "relevant_documents": [
+      "track"
+    ],
+    "expected_sql": "SELECT MAX(milliseconds) FROM track",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "MAX"
+    ]
+  },
+  {
+    "id": "QP_018",
+    "question": "Minimum track unit price",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Track"
+    ],
+    "expected_tables": [
+      "track"
+    ],
+    "relevant_documents": [
+      "track"
+    ],
+    "expected_sql": "SELECT MIN(unit_price) FROM track",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "MIN"
+    ]
+  },
+  {
+    "id": "QP_019",
+    "question": "Count customers in USA",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Customer"
+    ],
+    "expected_tables": [
+      "customer"
+    ],
+    "relevant_documents": [
+      "customer"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM customer WHERE country='USA'",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_020",
+    "question": "Count invoices with total greater than 10",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Invoice"
+    ],
+    "expected_tables": [
+      "invoice"
+    ],
+    "relevant_documents": [
+      "invoice"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM invoice WHERE total>10",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_021",
+    "question": "Count tracks with no composer",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Track"
+    ],
+    "expected_tables": [
+      "track"
+    ],
+    "relevant_documents": [
+      "track"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM track WHERE composer IS NULL",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_022",
+    "question": "Find artist name with ID -1",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Artist"
+    ],
+    "expected_tables": [
+      "artist"
+    ],
+    "relevant_documents": [
+      "artist"
+    ],
+    "expected_sql": "SELECT name FROM artist WHERE artist_id=-1",
+    "column_kinds": [
+      "text"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW"
+  },
+  {
+    "id": "QP_023",
+    "question": "Total sales revenue calculated as unit price times quantity",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Invoice Line"
+    ],
+    "expected_tables": [
+      "invoice_line"
+    ],
+    "relevant_documents": [
+      "invoice_line"
+    ],
+    "expected_sql": "SELECT SUM(unit_price*quantity) FROM invoice_line",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "SUM"
+    ]
+  },
+  {
+    "id": "QP_024",
+    "question": "Show customer count by country ordered by country",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Customer"
+    ],
+    "expected_tables": [
+      "customer"
+    ],
+    "relevant_documents": [
+      "customer"
+    ],
+    "expected_sql": "SELECT country, COUNT(*) FROM customer GROUP BY country ORDER BY country",
+    "column_kinds": [
+      "text",
+      "numeric"
+    ],
+    "ordered_result": true,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_025",
+    "question": "Show genre names and their track counts including genres with no tracks, sorted by genre ID",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Genre"
+    ],
+    "expected_tables": [
+      "genre",
+      "track"
+    ],
+    "relevant_documents": [
+      "genre",
+      "track"
+    ],
+    "expected_sql": "SELECT g.name,COUNT(t.track_id) FROM genre g LEFT JOIN track t ON g.genre_id=t.genre_id GROUP BY g.genre_id,g.name ORDER BY g.genre_id",
+    "column_kinds": [
+      "text",
+      "numeric"
+    ],
+    "ordered_result": true,
+    "difficulty": "MEDIUM",
+    "expected_joins": [
+      {
+        "left_table": "genre",
+        "left_columns": [
+          "genre_id"
+        ],
+        "right_table": "track",
+        "right_columns": [
+          "genre_id"
+        ],
+        "join_type": "LEFT"
+      }
+    ],
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_026",
+    "question": "Name of artist for album ID 1",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Artist",
+      "Album"
+    ],
+    "expected_tables": [
+      "album",
+      "artist"
+    ],
+    "relevant_documents": [
+      "album",
+      "artist"
+    ],
+    "expected_sql": "SELECT a.name FROM album al JOIN artist a ON al.artist_id=a.artist_id WHERE al.album_id=1",
+    "column_kinds": [
+      "text"
+    ],
+    "ordered_result": false,
+    "difficulty": "MEDIUM",
+    "expected_joins": [
+      {
+        "left_table": "album",
+        "left_columns": [
+          "artist_id"
+        ],
+        "right_table": "artist",
+        "right_columns": [
+          "artist_id"
+        ],
+        "join_type": "INNER"
+      }
+    ]
+  },
+  {
+    "id": "QP_027",
+    "question": "Count tracks for artist ID 1",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Track",
+      "Artist"
+    ],
+    "expected_tables": [
+      "track",
+      "album"
+    ],
+    "relevant_documents": [
+      "track",
+      "album"
+    ],
+    "expected_sql": "SELECT COUNT(*) FROM track t JOIN album a ON t.album_id=a.album_id WHERE a.artist_id=1",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "MEDIUM",
+    "expected_aggregations": [
+      "COUNT"
+    ]
+  },
+  {
+    "id": "QP_028",
+    "question": "Total sales revenue by artist ID 1, using line unit price times quantity",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Artist"
+    ],
+    "expected_tables": [
+      "invoice_line",
+      "track",
+      "album"
+    ],
+    "relevant_documents": [
+      "invoice_line",
+      "track",
+      "album"
+    ],
+    "expected_sql": "SELECT SUM(il.unit_price*il.quantity) FROM invoice_line il JOIN track t ON il.track_id=t.track_id JOIN album al ON t.album_id=al.album_id WHERE al.artist_id=1",
+    "column_kinds": [
+      "numeric"
+    ],
+    "ordered_result": false,
+    "difficulty": "HIGH",
+    "expected_aggregations": [
+      "SUM"
+    ]
+  },
+  {
+    "id": "QP_029",
+    "question": "Top 5 artists by sales revenue calculated as line unit price times quantity, break ties by artist ID; return artist name and revenue",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Artist"
+    ],
+    "expected_tables": [
+      "artist",
+      "album",
+      "track",
+      "invoice_line"
+    ],
+    "relevant_documents": [
+      "artist",
+      "album",
+      "track",
+      "invoice_line"
+    ],
+    "expected_sql": "SELECT a.name,SUM(il.unit_price*il.quantity) FROM artist a JOIN album al ON a.artist_id=al.artist_id JOIN track t ON al.album_id=t.album_id JOIN invoice_line il ON t.track_id=il.track_id GROUP BY a.artist_id,a.name ORDER BY SUM(il.unit_price*il.quantity) DESC,a.artist_id LIMIT 5",
+    "column_kinds": [
+      "text",
+      "numeric"
+    ],
+    "ordered_result": true,
+    "difficulty": "HIGH",
+    "expected_aggregations": [
+      "SUM"
+    ]
+  },
+  {
+    "id": "QP_030",
+    "question": "Top 5 countries by invoice total, break ties alphabetically; return billing country and total",
+    "expected_intent": "DATABASE_QUERY",
+    "expected_next_action": "RETRIEVE_CONTEXT",
+    "expected_entities": [
+      "Invoice"
+    ],
+    "expected_tables": [
+      "invoice"
+    ],
+    "relevant_documents": [
+      "invoice"
+    ],
+    "expected_sql": "SELECT billing_country,SUM(total) FROM invoice GROUP BY billing_country ORDER BY SUM(total) DESC,billing_country LIMIT 5",
+    "column_kinds": [
+      "text",
+      "numeric"
+    ],
+    "ordered_result": true,
+    "difficulty": "LOW",
+    "expected_aggregations": [
+      "SUM"
+    ]
+  },
+  {
+    "id": "QP_031",
+    "question": "Hello",
+    "expected_intent": "GENERAL_CONVERSATION",
+    "expected_next_action": "RESPOND_DIRECTLY",
+    "difficulty": "NON_SQL"
+  },
+  {
+    "id": "QP_032",
+    "question": "What is a primary key?",
+    "expected_intent": "KNOWLEDGE_QUERY",
+    "expected_next_action": "KNOWLEDGE_RETRIEVAL",
+    "difficulty": "NON_SQL"
+  },
+  {
+    "id": "QP_033",
+    "question": "Who is the best artist?",
+    "expected_intent": "CLARIFICATION_REQUIRED",
+    "expected_next_action": "ASK_CLARIFICATION",
+    "difficulty": "NON_SQL"
+  },
+  {
+    "id": "QP_034",
+    "question": "Show only the top three",
+    "expected_intent": "CLARIFICATION_REQUIRED",
+    "expected_next_action": "ASK_CLARIFICATION",
+    "difficulty": "NON_SQL"
+  }
+]
