@@ -1,8 +1,8 @@
 
 from typing import Any
 
+from src.config import MULTI_QUERY_USE_RERANKING
 from src.query_builder import QueryBuilder
-
 from src.retriever import RetrievalPipeline
 
 
@@ -80,7 +80,7 @@ class KnowledgeRetrievalAgent:
             new_documents = (
                 self.retriever.retrieve_multiple(
                     queries=new_queries,
-                    use_reranking=True
+                    use_reranking=MULTI_QUERY_USE_RERANKING
                 )
             )
 

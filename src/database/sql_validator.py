@@ -23,6 +23,8 @@ class SQLValidator:
         "LOWER",
         "UPPER",
         "LENGTH"
+        "CASE",
+        "IF"
     }
 
     def __init__(

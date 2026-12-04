@@ -1,7 +1,9 @@
 
 import os
 import time
+import threading
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import List
 
 from dotenv import load_dotenv
@@ -42,7 +44,8 @@ from src.config import (
     HYBRID_ALPHA,
     RERANKER_MODEL,
     RERANKER_TOP_K,
-    RERANKER_DEVICE
+    RERANKER_DEVICE,
+    MULTI_QUERY_USE_RERANKING
 )
 
 
@@ -80,6 +83,10 @@ class RetrievalPipeline:
 
         # Initialize cross-encoder reranker
         self.reranker = self._initialize_reranker()
+
+        # SentenceTransformer reranking is not thread-safe;
+        # hybrid search can still run concurrently.
+        self._rerank_lock = threading.Lock()
 
 
     # --------------------------------------------------
@@ -399,13 +406,16 @@ class RetrievalPipeline:
             query_str=query
         )
 
-        # Cross-encoder evaluates each query-node pair
-        reranked_nodes = self.reranker.postprocess_nodes(
+        # Cross-encoder evaluates each query-node pair.
+        # Serialize model inference across parallel queries.
+        with self._rerank_lock:
 
-            nodes=nodes,
+            reranked_nodes = self.reranker.postprocess_nodes(
 
-            query_bundle=query_bundle
-        )
+                nodes=nodes,
+
+                query_bundle=query_bundle
+            )
 
         elapsed = time.perf_counter() - start_time
 
@@ -584,9 +594,15 @@ class RetrievalPipeline:
     def retrieve_multiple(
         self,
         queries,
-        use_reranking=True
+        use_reranking=None,
+        max_workers=8
     ):
 
+        if use_reranking is None:
+
+            use_reranking = MULTI_QUERY_USE_RERANKING
+
+        unique_nodes = {}
         unique_documents = {}
 
         # Remove empty and duplicate queries
@@ -596,15 +612,56 @@ class RetrievalPipeline:
             if query and query.strip()
         ))
 
-        for query in queries:
+        if not queries:
+
+            return []
+
+        def retrieve_one(query):
 
             print(f"\nRetrieving query: {query}")
 
-            # Hybrid retrieval + Cross-encoder reranking
+            # Hybrid only here. Per-query CPU rerank was the
+            # main latency bottleneck under the parallel lock.
             results = self.retrieve(
                 query=query,
-                use_reranking=use_reranking
+                use_reranking=False
             )
+
+            return query, results
+
+        worker_count = max(1, min(len(queries), max_workers))
+
+        print(
+            f"\nRetrieving {len(queries)} queries "
+            f"in parallel (workers={worker_count}, "
+            f"per-query rerank=off)"
+        )
+
+        start_time = time.perf_counter()
+
+        # Keep results aligned with input query order
+        # so merge/dedupe stays deterministic.
+        query_results = [None] * len(queries)
+
+        with ThreadPoolExecutor(
+            max_workers=worker_count
+        ) as executor:
+
+            future_to_index = {
+                executor.submit(
+                    retrieve_one,
+                    query
+                ): index
+                for index, query in enumerate(queries)
+            }
+
+            for future in as_completed(future_to_index):
+
+                index = future_to_index[future]
+
+                query_results[index] = future.result()
+
+        for query, results in query_results:
 
             for rank, result in enumerate(
                 results,
@@ -615,29 +672,15 @@ class RetrievalPipeline:
 
                 metadata = result.node.metadata
 
-                # Convert cross-encoder score to Python float
-                score = (
+                hybrid_score = (
                     float(result.score)
                     if result.score is not None
                     else None
                 )
 
-                # Get original hybrid retrieval score
-                hybrid_score = (
-                    metadata.get("retrieval_score")
-                    if use_reranking
-                    else result.score
-                )
-
-                # Convert hybrid score to Python float
-                hybrid_score = (
-                    float(hybrid_score)
-                    if hybrid_score is not None
-                    else None
-                )
-
-                # Store unique documents
                 if node_id not in unique_documents:
+
+                    unique_nodes[node_id] = result
 
                     unique_documents[node_id] = {
 
@@ -656,22 +699,106 @@ class RetrievalPipeline:
                         "matches": []
                     }
 
-                # Store serializable retrieval scores
+                elif (
+                    hybrid_score is not None
+                    and (
+                        unique_nodes[node_id].score is None
+                        or hybrid_score > float(
+                            unique_nodes[node_id].score
+                        )
+                    )
+                ):
+
+                    unique_nodes[node_id] = result
+
                 unique_documents[node_id]["matches"].append({
 
                     "query": query,
 
                     "rank": int(rank),
 
-                    "score": score,
+                    "score": hybrid_score,
 
                     "hybrid_score": hybrid_score
                 })
 
         documents = list(unique_documents.values())
 
+        # Optional: one final rerank over unique nodes for the
+        # primary user query. Avoids N serial CPU passes.
+        if use_reranking and unique_nodes:
+
+            primary_query = queries[0]
+            candidate_nodes = list(unique_nodes.values())
+
+            print(
+                f"\nFinal rerank of {len(candidate_nodes)} "
+                f"unique nodes for: {primary_query}"
+            )
+
+            previous_top_n = self.reranker.top_n
+
+            # Keep all unique docs; only reorder by relevance.
+            self.reranker.top_n = len(candidate_nodes)
+
+            try:
+
+                reranked_nodes = self.rerank(
+                    query=primary_query,
+                    nodes=candidate_nodes
+                )
+
+            finally:
+
+                self.reranker.top_n = previous_top_n
+
+            ordered_documents = []
+
+            for rank, result in enumerate(
+                reranked_nodes,
+                start=1
+            ):
+
+                node_id = result.node.node_id
+                document = unique_documents[node_id]
+                score = (
+                    float(result.score)
+                    if result.score is not None
+                    else None
+                )
+
+                document["matches"].append({
+
+                    "query": primary_query,
+
+                    "rank": int(rank),
+
+                    "score": score,
+
+                    "hybrid_score": (
+                        float(result.node.metadata[
+                            "retrieval_score"
+                        ])
+                        if result.node.metadata.get(
+                            "retrieval_score"
+                        ) is not None
+                        else None
+                    )
+                })
+
+                ordered_documents.append(document)
+
+            documents = ordered_documents
+
+        elapsed = time.perf_counter() - start_time
+
         print(
             f"\nTotal unique documents: {len(documents)}"
+        )
+
+        print(
+            f"Parallel multi-query latency: "
+            f"{elapsed:.3f} seconds"
         )
 
         return documents

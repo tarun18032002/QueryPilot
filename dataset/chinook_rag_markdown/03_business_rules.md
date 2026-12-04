@@ -22,9 +22,12 @@
 - `InvoiceLine` contains the individual purchased tracks, quantity, and unit price.
 - For revenue by invoice, use `Invoice.Total` once per invoice.
 - For revenue reconstructed from line items, use `SUM(InvoiceLine.UnitPrice * InvoiceLine.Quantity)`.
+- In snake_case PostgreSQL schemas, that line-item revenue formula is `SUM(invoice_line.unit_price * invoice_line.quantity)`.
+- “Tracks sold” / “units sold” means `SUM(InvoiceLine.Quantity)` (or `SUM(invoice_line.quantity)`), not `COUNT(*)` of invoice lines.
 - Do not add both invoice totals and line totals together; they represent the same sale at different levels.
 - When grouping sales by customer, join `Customer` to `Invoice`.
 - When grouping sales by track, join `Invoice` → `InvoiceLine` → `Track`.
+- When grouping sales by artist, join `Artist` → `Album` → `Track` → `InvoiceLine`.
 
 ## Date filtering
 - Use a half-open date interval for timestamp/date ranges: `date_column >= start_date AND date_column < end_date`.

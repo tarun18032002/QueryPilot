@@ -58,6 +58,13 @@ RERANKER_TOP_K = 5
 
 RERANKER_DEVICE = "cpu"
 
+# Multi-query path: per-query CPU rerank is the main latency cost.
+# Default off — hybrid-only matched better recall@5 in local ablations.
+MULTI_QUERY_USE_RERANKING = os.getenv(
+    "MULTI_QUERY_USE_RERANKING",
+    "false"
+).strip().lower() in {"1", "true", "yes", "on"}
+
 
 
 
@@ -66,6 +73,26 @@ LLM_MODEL = os.getenv("LLM_MODEL", "gpt-6-luna")
 REASONING_EFFORT = os.getenv(
     "REASONING_EFFORT",
     "low"
+)
+
+
+# -----------------------------------------
+# LLM TOKEN COST (USD per 1M tokens)
+# Used when the model is not in the built-in
+# price table. Override to match your provider.
+# -----------------------------------------
+
+# Defaults match gpt-6-luna standard rates.
+LLM_INPUT_COST_PER_1M = float(
+    os.getenv("LLM_INPUT_COST_PER_1M", "0.10")
+)
+
+LLM_OUTPUT_COST_PER_1M = float(
+    os.getenv("LLM_OUTPUT_COST_PER_1M", "0.50")
+)
+
+LLM_CACHED_INPUT_COST_PER_1M = float(
+    os.getenv("LLM_CACHED_INPUT_COST_PER_1M", "0.01")
 )
 
 
@@ -134,3 +161,11 @@ QUERY_TIMEOUT_SECONDS = int(
 MAX_RETRIEVAL_RETRIES = int(
     os.getenv("MAX_RETRIEVAL_RETRIES", "2")
 )
+
+# SQL self-correction configuration
+
+MAX_SQL_RETRIES = 2
+
+# How many times the supervisor may ask the user
+# a direct clarification question in one turn.
+MAX_CLARIFICATION_ROUNDS = 2

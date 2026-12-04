@@ -1,0 +1,181 @@
+candidate_recall,complete,error,f1,hit,id,latency,ndcg,precision,ranked,recall,rr,status,strategy
+1.0,1,,0.33333333333333337,1,QP_001,1.7360101999947801,1.0,0.2,"[""artist"", ""track"", ""album"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""invoice"", ""invoiceline"", ""employee""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_002,0.7366016000160016,1.0,0.2,"[""album"", ""track"", ""artist"", ""playlist"", ""playlisttrack"", ""genre"", ""invoice"", ""mediatype"", ""invoiceline"", ""employee""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_003,0.7017906999681145,1.0,0.2,"[""track"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""artist"", ""invoice"", ""album"", ""invoiceline"", ""employee""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_004,0.8028986999997869,1.0,0.2,"[""genre"", ""mediatype"", ""artist"", ""playlist"", ""track"", ""playlisttrack"", ""album"", ""invoice"", ""invoiceline"", ""employee""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_005,0.5760171000147238,1.0,0.2,"[""customer"", ""invoice"", ""invoiceline"", ""employee"", ""playlisttrack"", ""artist"", ""playlist"", ""album"", ""genre"", ""mediatype""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_006,0.5812375000095926,1.0,0.2,"[""employee"", ""customer"", ""invoice"", ""invoiceline"", ""artist"", ""album"", ""playlist"", ""track"", ""playlisttrack"", ""mediatype""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_007,0.5545217000180855,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""genre"", ""employee"", ""album"", ""artist"", ""playlisttrack"", ""track"", ""mediatype""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_008,0.5771231999970041,1.0,0.2,"[""playlist"", ""playlisttrack"", ""genre"", ""track"", ""artist"", ""mediatype"", ""album"", ""employee"", ""invoice"", ""invoiceline""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_009,0.5685039999661967,1.0,0.2,"[""mediatype"", ""genre"", ""playlisttrack"", ""playlist"", ""artist"", ""track"", ""album"", ""invoice"", ""employee"", ""invoiceline""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_010,0.5709307999932207,1.0,0.2,"[""invoiceline"", ""invoice"", ""customer"", ""genre"", ""artist"", ""playlisttrack"", ""track"", ""employee"", ""mediatype"", ""album""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_011,0.5384812999982387,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""playlist"", ""invoiceline"", ""genre"", ""mediatype"", ""invoice"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_012,0.6302895999979228,1.0,0.2,"[""album"", ""artist"", ""track"", ""playlisttrack"", ""playlist"", ""genre"", ""invoiceline"", ""invoice"", ""mediatype"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_013,0.5558377000270411,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""employee"", ""customer"", ""invoice""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_014,0.6022892000037245,1.0,0.2,"[""album"", ""artist"", ""track"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""employee"", ""invoiceline"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_015,0.6248996999929659,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""employee"", ""track"", ""artist"", ""playlisttrack"", ""genre"", ""mediatype"", ""album""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_016,0.6662777999881655,1.0,0.2,"[""track"", ""playlisttrack"", ""playlist"", ""mediatype"", ""genre"", ""artist"", ""invoice"", ""employee"", ""album"", ""invoiceline""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_017,0.5357526000007056,0.6309297535714575,0.2,"[""playlisttrack"", ""track"", ""playlist"", ""mediatype"", ""genre"", ""artist"", ""invoice"", ""employee"", ""album"", ""invoiceline""]",1.0,0.5,success,default
+1.0,1,,0.33333333333333337,1,QP_018,0.5666902000084519,1.0,0.2,"[""track"", ""playlisttrack"", ""invoiceline"", ""playlist"", ""mediatype"", ""invoice"", ""genre"", ""artist"", ""album"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_019,0.5940924999886192,1.0,0.2,"[""customer"", ""invoiceline"", ""invoice"", ""employee"", ""genre"", ""playlisttrack"", ""artist"", ""mediatype"", ""track"", ""album""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_020,0.5535344000090845,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""genre"", ""employee"", ""track"", ""album"", ""artist"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_021,0.6093155000125989,1.0,0.2,"[""track"", ""playlisttrack"", ""playlist"", ""artist"", ""genre"", ""mediatype"", ""invoice"", ""album"", ""invoiceline"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_022,0.762333300022874,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""invoiceline"", ""invoice"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_023,0.5875354000017978,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""mediatype"", ""employee"", ""track"", ""playlisttrack"", ""genre"", ""artist"", ""album""]",1.0,0.5,success,default
+1.0,1,,0.33333333333333337,1,QP_024,0.6806329999817535,1.0,0.2,"[""customer"", ""employee"", ""track"", ""artist"", ""invoice"", ""genre"", ""album"", ""playlisttrack"", ""invoiceline"", ""playlist""]",1.0,1.0,success,default
+1.0,1,,0.5714285714285715,1,QP_025,0.6397357000387274,1.0,0.4,"[""genre"", ""track"", ""artist"", ""playlisttrack"", ""playlist"", ""album"", ""mediatype"", ""invoice"", ""invoiceline"", ""employee""]",1.0,1.0,success,default
+1.0,1,,0.5714285714285715,1,QP_026,0.5809233000036329,1.0,0.4,"[""album"", ""artist"", ""track"", ""playlisttrack"", ""playlist"", ""genre"", ""invoiceline"", ""invoice"", ""mediatype"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.5714285714285715,1,QP_027,0.541797099984251,0.9197207891481876,0.4,"[""track"", ""artist"", ""album"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""invoiceline"", ""invoice"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.7499999999999999,1,QP_028,0.6368350000120699,0.8529278650606567,0.6,"[""invoiceline"", ""invoice"", ""artist"", ""album"", ""track"", ""playlisttrack"", ""genre"", ""mediatype"", ""customer"", ""playlist""]",1.0,1.0,success,default
+1.0,1,,0.888888888888889,1,QP_029,0.7643629999947734,1.0,0.8,"[""artist"", ""album"", ""invoiceline"", ""track"", ""invoice"", ""genre"", ""playlisttrack"", ""playlist"", ""mediatype"", ""customer""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_030,0.5562812000280246,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""genre"", ""mediatype"", ""employee"", ""track"", ""artist"", ""album"", ""playlisttrack""]",1.0,1.0,success,default
+1.0,1,,0.33333333333333337,1,QP_001,1.4973706000018865,0.6309297535714575,0.2,"[""track"", ""artist"", ""album"", ""playlist"", ""playlisttrack""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_002,1.3630671999999322,0.6309297535714575,0.2,"[""track"", ""album"", ""playlisttrack"", ""playlist"", ""mediatype""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_003,1.3323080000118352,1.0,0.2,"[""track"", ""playlist"", ""invoice"", ""playlisttrack"", ""album""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_004,1.4755427000345662,1.0,0.2,"[""genre"", ""playlist"", ""playlisttrack"", ""employee"", ""invoiceline""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_005,1.3688973999815062,1.0,0.2,"[""customer"", ""invoiceline"", ""invoice"", ""genre"", ""album""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_006,1.3292783999931999,1.0,0.2,"[""employee"", ""customer"", ""mediatype"", ""playlisttrack"", ""album""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_007,1.4159716000431217,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""playlisttrack"", ""album""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_008,1.4133836000110023,0.6309297535714575,0.2,"[""playlisttrack"", ""playlist"", ""album"", ""genre"", ""invoiceline""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_009,1.4780190999736078,1.0,0.2,"[""mediatype"", ""invoice"", ""playlist"", ""invoiceline"", ""album""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_010,1.5151989000150934,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album"", ""playlisttrack""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_011,1.544690200011246,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_012,1.518588799983263,1.0,0.2,"[""album"", ""track"", ""playlist"", ""playlisttrack"", ""artist""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_013,1.7706368999788538,0.6309297535714575,0.2,"[""album"", ""artist"", ""track"", ""playlisttrack"", ""employee""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_014,1.7811435000039637,1.0,0.2,"[""album"", ""playlisttrack"", ""artist"", ""track"", ""playlist""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_015,1.5661388000007719,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album"", ""mediatype""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_016,1.6125160999945365,0.5,0.2,"[""employee"", ""mediatype"", ""track"", ""playlisttrack"", ""genre""]",1.0,0.3333333333333333,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_017,1.7216668999753892,0.5,0.2,"[""mediatype"", ""employee"", ""track"", ""playlisttrack"", ""genre""]",1.0,0.3333333333333333,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_018,1.60172210005112,0.6309297535714575,0.2,"[""invoiceline"", ""track"", ""playlisttrack"", ""album"", ""mediatype""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_019,1.6395709000062197,1.0,0.2,"[""customer"", ""invoiceline"", ""employee"", ""genre"", ""mediatype""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_020,1.8821398000000045,1.0,0.2,"[""invoice"", ""employee"", ""invoiceline"", ""playlisttrack"", ""customer""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_021,1.9024394999723881,1.0,0.2,"[""track"", ""playlisttrack"", ""artist"", ""playlist"", ""album""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_022,1.4960224999813363,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""genre""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_023,1.7293979999958538,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""employee"", ""customer"", ""genre""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_024,1.7923706999863498,1.0,0.2,"[""customer"", ""employee"", ""invoiceline"", ""genre"", ""playlisttrack""]",1.0,1.0,success,default_rerank
+1.0,0,,0.28571428571428575,1,QP_025,2.228811000008136,0.6131471927654584,0.2,"[""genre"", ""playlisttrack"", ""mediatype"", ""artist"", ""employee""]",0.5,1.0,success,default_rerank
+1.0,1,,0.5714285714285715,1,QP_026,1.8948316000169143,0.9197207891481876,0.4,"[""album"", ""track"", ""artist"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,default_rerank
+1.0,1,,0.5714285714285715,1,QP_027,1.887570999970194,0.6934264036172708,0.4,"[""artist"", ""track"", ""album"", ""playlisttrack"", ""genre""]",1.0,0.5,success,default_rerank
+1.0,0,,0.5,1,QP_028,2.159266899980139,0.49818925746641285,0.4,"[""invoice"", ""invoiceline"", ""artist"", ""album"", ""mediatype""]",0.6666666666666666,0.5,success,default_rerank
+1.0,1,,0.888888888888889,1,QP_029,2.2915211000363342,0.7606395682357036,0.8,"[""invoice"", ""artist"", ""track"", ""album"", ""invoiceline""]",1.0,0.5,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_030,2.1429428000119515,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album"", ""mediatype""]",1.0,1.0,success,default_rerank
+1.0,1,,0.33333333333333337,1,QP_001,0.298645899980329,1.0,0.2,"[""artist"", ""track"", ""album"", ""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_002,0.22232549998443574,1.0,0.2,"[""album"", ""track"", ""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_003,0.20643740001833066,0.6309297535714575,0.2,"[""mediatype"", ""track"", ""playlisttrack"", ""genre"", ""playlist"", ""artist"", ""invoiceline""]",1.0,0.5,success,sparse
+1.0,1,,0.33333333333333337,1,QP_004,0.2029696999816224,1.0,0.2,"[""genre"", ""mediatype"", ""playlisttrack""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_005,0.2011089000152424,1.0,0.2,"[""customer"", ""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_006,0.21458369999891147,1.0,0.2,"[""employee"", ""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_007,0.19520839996403083,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_008,0.23579599999357015,1.0,0.2,"[""playlist"", ""playlisttrack"", ""mediatype"", ""genre"", ""track"", ""album""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_009,0.20635680004488677,1.0,0.2,"[""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_010,0.2220820999937132,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""customer""]",1.0,0.5,success,sparse
+1.0,1,,0.33333333333333337,1,QP_011,0.20819159998791292,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""employee"", ""mediatype"", ""genre"", ""playlist"", ""invoiceline"", ""invoice""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_012,0.2007232999894768,1.0,0.2,"[""album"", ""track"", ""playlisttrack"", ""artist"", ""employee"", ""mediatype"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_013,0.2016552000422962,1.0,0.2,"[""artist"", ""track"", ""album"", ""employee"", ""playlisttrack"", ""mediatype"", ""genre"", ""playlist"", ""invoiceline"", ""invoice""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_014,0.19771150004817173,1.0,0.2,"[""album"", ""track"", ""employee"", ""artist"", ""playlisttrack"", ""mediatype"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_015,0.206519799947273,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_016,0.20655030000489205,1.0,0.2,"[""track"", ""mediatype"", ""playlist"", ""playlisttrack"", ""artist"", ""invoiceline"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_017,0.21359739999752492,1.0,0.2,"[""track"", ""mediatype"", ""playlist"", ""playlisttrack"", ""artist"", ""invoiceline"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_018,0.20560719998320565,0.6309297535714575,0.2,"[""invoiceline"", ""track"", ""mediatype"", ""playlist"", ""playlisttrack"", ""artist"", ""genre""]",1.0,0.5,success,sparse
+1.0,1,,0.33333333333333337,1,QP_019,0.19552720000501722,1.0,0.2,"[""customer"", ""invoice"", ""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_020,0.19408680003834888,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""playlisttrack"", ""employee""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_021,0.21430140000302345,1.0,0.2,"[""track"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""invoice"", ""artist"", ""invoiceline"", ""employee""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_022,0.20689689996652305,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""employee"", ""genre"", ""mediatype"", ""invoiceline"", ""invoice"", ""playlist""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_023,0.20575339999049902,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""employee"", ""mediatype"", ""genre""]",1.0,0.5,success,sparse
+1.0,1,,0.33333333333333337,1,QP_024,0.22417440003482625,1.0,0.2,"[""customer"", ""invoice"", ""invoiceline"", ""album""]",1.0,1.0,success,sparse
+1.0,1,,0.5714285714285715,1,QP_025,0.20918309997068718,1.0,0.4,"[""genre"", ""track"", ""mediatype"", ""playlisttrack"", ""playlist"", ""artist"", ""album"", ""invoiceline"", ""employee"", ""customer""]",1.0,1.0,success,sparse
+1.0,1,,0.5714285714285715,1,QP_026,0.2633674999815412,0.9197207891481876,0.4,"[""album"", ""track"", ""artist"", ""employee"", ""playlisttrack"", ""mediatype"", ""genre"", ""customer"", ""invoiceline"", ""playlist""]",1.0,1.0,success,sparse
+1.0,1,,0.5714285714285715,1,QP_027,0.2784606000059284,0.6934264036172708,0.4,"[""artist"", ""track"", ""album"", ""mediatype"", ""playlisttrack"", ""genre"", ""playlist"", ""invoice"", ""employee"", ""invoiceline""]",1.0,0.5,success,sparse
+1.0,1,,0.7499999999999999,1,QP_028,0.24390519998269156,0.6797310500037655,0.6,"[""invoice"", ""invoiceline"", ""artist"", ""album"", ""track"", ""employee"", ""playlisttrack"", ""mediatype"", ""genre"", ""customer""]",1.0,0.5,success,sparse
+1.0,1,,0.888888888888889,1,QP_029,0.3596994999679737,0.7606395682357036,0.8,"[""invoice"", ""artist"", ""invoiceline"", ""track"", ""album"", ""employee"", ""mediatype"", ""playlisttrack"", ""genre"", ""playlist""]",1.0,0.5,success,sparse
+1.0,1,,0.33333333333333337,1,QP_030,0.2642316999845207,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album""]",1.0,1.0,success,sparse
+1.0,1,,0.33333333333333337,1,QP_001,1.0551083000027575,0.6309297535714575,0.2,"[""track"", ""artist"", ""album"", ""playlisttrack"", ""mediatype""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_002,0.9324868000112474,0.6309297535714575,0.2,"[""track"", ""album"", ""playlisttrack"", ""mediatype"", ""genre""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_003,1.1642689000000246,1.0,0.2,"[""track"", ""playlist"", ""playlisttrack"", ""artist"", ""mediatype""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_004,0.7862627999857068,1.0,0.2,"[""genre"", ""playlisttrack"", ""mediatype""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_005,0.9039751999662258,1.0,0.2,"[""customer"", ""genre"", ""mediatype"", ""playlisttrack""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_006,1.178465100005269,1.0,0.2,"[""employee"", ""mediatype"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_007,1.2763995999703184,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""playlisttrack"", ""mediatype""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_008,1.638936700008344,0.6309297535714575,0.2,"[""playlisttrack"", ""playlist"", ""album"", ""genre"", ""track""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_009,1.4831326000276022,1.0,0.2,"[""mediatype"", ""genre"", ""playlisttrack""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_010,1.1745005999691784,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""customer""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_011,2.4981374999624677,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_012,1.646060099999886,1.0,0.2,"[""album"", ""track"", ""playlisttrack"", ""artist"", ""genre""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_013,2.526188300049398,0.6309297535714575,0.2,"[""album"", ""artist"", ""track"", ""playlisttrack"", ""employee""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_014,1.6589138999697752,1.0,0.2,"[""album"", ""playlisttrack"", ""artist"", ""track"", ""genre""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_015,0.7596904000383802,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_016,1.89887799997814,0.6309297535714575,0.2,"[""mediatype"", ""track"", ""playlisttrack"", ""genre"", ""invoiceline""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_017,1.3906082999892533,0.6309297535714575,0.2,"[""mediatype"", ""track"", ""playlisttrack"", ""genre"", ""artist""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_018,1.3919342000153847,0.6309297535714575,0.2,"[""invoiceline"", ""track"", ""playlisttrack"", ""mediatype"", ""genre""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_019,1.1668018999625929,1.0,0.2,"[""customer"", ""genre"", ""mediatype"", ""playlisttrack"", ""invoice""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_020,1.1819904999574646,1.0,0.2,"[""invoice"", ""employee"", ""invoiceline"", ""playlisttrack"", ""customer""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_021,1.5407177000306547,1.0,0.2,"[""track"", ""playlisttrack"", ""artist"", ""playlist"", ""employee""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_022,1.7594695999869145,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""genre""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_023,1.1017708000144921,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""employee"", ""genre"", ""mediatype""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_024,0.7748163000214845,1.0,0.2,"[""customer"", ""invoiceline"", ""invoice"", ""album""]",1.0,1.0,success,sparse_rerank
+1.0,0,,0.28571428571428575,1,QP_025,1.6872531999833882,0.6131471927654584,0.2,"[""genre"", ""playlisttrack"", ""mediatype"", ""artist"", ""employee""]",0.5,1.0,success,sparse_rerank
+1.0,1,,0.5714285714285715,1,QP_026,1.5551404999569058,0.9197207891481876,0.4,"[""album"", ""track"", ""artist"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.5714285714285715,1,QP_027,1.4081023000180721,0.6934264036172708,0.4,"[""artist"", ""track"", ""album"", ""playlisttrack"", ""genre""]",1.0,0.5,success,sparse_rerank
+1.0,0,,0.5,1,QP_028,1.6676563000073656,0.49818925746641285,0.4,"[""invoice"", ""invoiceline"", ""artist"", ""album"", ""mediatype""]",0.6666666666666666,0.5,success,sparse_rerank
+1.0,1,,0.888888888888889,1,QP_029,1.7621794000151567,0.7606395682357036,0.8,"[""invoice"", ""artist"", ""track"", ""album"", ""invoiceline""]",1.0,0.5,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_030,0.6754287999938242,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album""]",1.0,1.0,success,sparse_rerank
+1.0,1,,0.33333333333333337,1,QP_001,0.8883541999966837,1.0,0.2,"[""artist"", ""track"", ""album"", ""playlisttrack"", ""playlist"", ""mediatype"", ""genre"", ""invoice"", ""invoiceline"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_002,0.5602569000329822,1.0,0.2,"[""album"", ""track"", ""artist"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""invoice"", ""invoiceline"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_003,0.6093524000025354,1.0,0.2,"[""track"", ""playlisttrack"", ""mediatype"", ""playlist"", ""genre"", ""artist"", ""invoice"", ""album"", ""invoiceline"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_004,0.5852143000229262,1.0,0.2,"[""genre"", ""mediatype"", ""artist"", ""playlist"", ""track"", ""playlisttrack"", ""album"", ""invoice"", ""invoiceline"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_005,0.5606328000430949,1.0,0.2,"[""customer"", ""invoice"", ""invoiceline"", ""employee"", ""playlisttrack"", ""artist"", ""mediatype"", ""playlist"", ""album"", ""genre""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_006,0.577235099975951,1.0,0.2,"[""employee"", ""customer"", ""invoice"", ""invoiceline"", ""artist"", ""album"", ""playlisttrack"", ""playlist"", ""track"", ""mediatype""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_007,0.5418615999515168,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""genre"", ""employee"", ""playlisttrack"", ""album"", ""artist"", ""track"", ""mediatype""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_008,0.6732554999762215,1.0,0.2,"[""playlist"", ""playlisttrack"", ""mediatype"", ""genre"", ""track"", ""artist"", ""album"", ""employee"", ""invoice"", ""invoiceline""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_009,0.7058283000369556,1.0,0.2,"[""mediatype"", ""playlisttrack"", ""genre"", ""playlist"", ""artist"", ""track"", ""album"", ""invoice"", ""employee"", ""invoiceline""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_010,0.5938617000356317,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""genre"", ""artist"", ""playlisttrack"", ""track"", ""employee"", ""mediatype"", ""album""]",1.0,0.5,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_011,0.8079029999789782,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""genre"", ""mediatype"", ""playlist"", ""invoiceline"", ""invoice"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_012,0.6019520999980159,1.0,0.2,"[""album"", ""track"", ""artist"", ""playlisttrack"", ""playlist"", ""genre"", ""invoiceline"", ""invoice"", ""mediatype"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_013,0.5860863000270911,1.0,0.2,"[""artist"", ""album"", ""track"", ""employee"", ""playlisttrack"", ""genre"", ""playlist"", ""mediatype"", ""customer"", ""invoiceline""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_014,0.5606182999908924,1.0,0.2,"[""album"", ""track"", ""artist"", ""playlisttrack"", ""playlist"", ""employee"", ""genre"", ""mediatype"", ""invoiceline"", ""customer""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_015,0.5520729999989271,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""employee"", ""track"", ""artist"", ""playlisttrack"", ""genre"", ""mediatype"", ""album""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_016,0.5458131000050344,1.0,0.2,"[""track"", ""mediatype"", ""playlisttrack"", ""playlist"", ""artist"", ""genre"", ""invoice"", ""invoiceline"", ""employee"", ""album""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_017,0.5181657000211999,1.0,0.2,"[""track"", ""mediatype"", ""playlist"", ""playlisttrack"", ""artist"", ""genre"", ""invoice"", ""employee"", ""invoiceline"", ""album""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_018,0.5603836000082083,0.6309297535714575,0.2,"[""invoiceline"", ""track"", ""playlist"", ""playlisttrack"", ""mediatype"", ""invoice"", ""artist"", ""genre"", ""album"", ""customer""]",1.0,0.5,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_019,0.6219799999962561,1.0,0.2,"[""customer"", ""invoice"", ""invoiceline"", ""employee"", ""genre"", ""playlisttrack"", ""artist"", ""mediatype"", ""track"", ""album""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_020,0.5874607000150718,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""genre"", ""employee"", ""track"", ""playlisttrack"", ""album"", ""artist"", ""playlist""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_021,0.5782044000225142,1.0,0.2,"[""track"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""artist"", ""invoice"", ""invoiceline"", ""album"", ""customer""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_022,0.6188200000324287,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""genre"", ""playlist"", ""employee"", ""mediatype"", ""invoiceline"", ""invoice""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_023,0.6443459000438452,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""mediatype"", ""employee"", ""track"", ""playlisttrack"", ""genre"", ""artist"", ""album""]",1.0,0.5,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_024,0.6113348999642767,1.0,0.2,"[""customer"", ""invoice"", ""employee"", ""track"", ""artist"", ""invoiceline"", ""genre"", ""album"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,hybrid
+1.0,1,,0.5714285714285715,1,QP_025,0.6390068000182509,1.0,0.4,"[""genre"", ""track"", ""artist"", ""playlisttrack"", ""playlist"", ""mediatype"", ""album"", ""invoiceline"", ""invoice"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.5714285714285715,1,QP_026,0.6323876000242308,0.9197207891481876,0.4,"[""album"", ""track"", ""artist"", ""playlisttrack"", ""playlist"", ""genre"", ""invoiceline"", ""mediatype"", ""invoice"", ""employee""]",1.0,1.0,success,hybrid
+1.0,1,,0.5714285714285715,1,QP_027,0.7211282000062056,0.6934264036172708,0.4,"[""artist"", ""track"", ""album"", ""playlisttrack"", ""playlist"", ""genre"", ""mediatype"", ""invoice"", ""invoiceline"", ""employee""]",1.0,0.5,success,hybrid
+1.0,1,,0.7499999999999999,1,QP_028,0.6361090999562293,0.6797310500037655,0.6,"[""invoice"", ""invoiceline"", ""artist"", ""album"", ""track"", ""playlisttrack"", ""genre"", ""mediatype"", ""customer"", ""employee""]",1.0,0.5,success,hybrid
+1.0,1,,0.888888888888889,1,QP_029,0.6271238999906927,0.9047172294870751,0.8,"[""artist"", ""invoice"", ""invoiceline"", ""track"", ""album"", ""genre"", ""playlisttrack"", ""mediatype"", ""employee"", ""playlist""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_030,0.7407903999555856,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""genre"", ""mediatype"", ""employee"", ""track"", ""artist"", ""album"", ""playlisttrack""]",1.0,1.0,success,hybrid
+1.0,1,,0.33333333333333337,1,QP_001,1.3942439999664202,0.6309297535714575,0.2,"[""track"", ""artist"", ""album"", ""playlist"", ""playlisttrack""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_002,1.3917479000519961,0.6309297535714575,0.2,"[""track"", ""album"", ""playlisttrack"", ""playlist"", ""mediatype""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_003,1.6811139999772422,1.0,0.2,"[""track"", ""playlist"", ""invoice"", ""playlisttrack"", ""album""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_004,1.8400790999876335,1.0,0.2,"[""genre"", ""playlist"", ""playlisttrack"", ""employee"", ""invoiceline""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_005,1.6149566000094637,1.0,0.2,"[""customer"", ""invoiceline"", ""invoice"", ""genre"", ""album""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_006,1.6264344999799505,1.0,0.2,"[""employee"", ""customer"", ""mediatype"", ""playlisttrack"", ""album""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_007,1.7677531000226736,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""playlisttrack"", ""album""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_008,1.6438370000105351,0.6309297535714575,0.2,"[""playlisttrack"", ""playlist"", ""album"", ""genre"", ""invoiceline""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_009,1.6748560999985784,1.0,0.2,"[""mediatype"", ""invoice"", ""playlist"", ""invoiceline"", ""album""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_010,1.725449200021103,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album"", ""playlisttrack""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_011,1.6779028000310063,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_012,1.6312610000022687,1.0,0.2,"[""album"", ""track"", ""playlist"", ""playlisttrack"", ""artist""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_013,1.7706704000011086,0.6309297535714575,0.2,"[""album"", ""artist"", ""track"", ""playlisttrack"", ""employee""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_014,2.023580899985973,1.0,0.2,"[""album"", ""playlisttrack"", ""artist"", ""track"", ""playlist""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_015,1.645169299968984,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album"", ""mediatype""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_016,1.908721899962984,0.5,0.2,"[""employee"", ""mediatype"", ""track"", ""playlisttrack"", ""genre""]",1.0,0.3333333333333333,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_017,1.7024144000024535,0.5,0.2,"[""mediatype"", ""employee"", ""track"", ""playlisttrack"", ""genre""]",1.0,0.3333333333333333,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_018,1.579415299987886,0.6309297535714575,0.2,"[""invoiceline"", ""track"", ""playlisttrack"", ""album"", ""mediatype""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_019,1.7410893999622203,1.0,0.2,"[""customer"", ""invoiceline"", ""employee"", ""genre"", ""mediatype""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_020,1.8133619000436738,1.0,0.2,"[""invoice"", ""employee"", ""invoiceline"", ""playlisttrack"", ""customer""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_021,1.6626370000303723,1.0,0.2,"[""track"", ""playlisttrack"", ""artist"", ""playlist"", ""album""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_022,1.7054221000289544,1.0,0.2,"[""artist"", ""album"", ""track"", ""playlisttrack"", ""genre""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_023,1.9871595000149682,0.6309297535714575,0.2,"[""invoice"", ""invoiceline"", ""employee"", ""customer"", ""genre""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_024,1.716744099976495,1.0,0.2,"[""customer"", ""employee"", ""invoiceline"", ""genre"", ""playlisttrack""]",1.0,1.0,success,hybrid_rerank
+1.0,0,,0.28571428571428575,1,QP_025,1.769480399962049,0.6131471927654584,0.2,"[""genre"", ""playlisttrack"", ""mediatype"", ""artist"", ""employee""]",0.5,1.0,success,hybrid_rerank
+1.0,1,,0.5714285714285715,1,QP_026,1.6989355999976397,0.9197207891481876,0.4,"[""album"", ""track"", ""artist"", ""playlisttrack"", ""playlist""]",1.0,1.0,success,hybrid_rerank
+1.0,1,,0.5714285714285715,1,QP_027,1.7264708000002429,0.6934264036172708,0.4,"[""artist"", ""track"", ""album"", ""playlisttrack"", ""genre""]",1.0,0.5,success,hybrid_rerank
+1.0,0,,0.5,1,QP_028,1.7770075000007637,0.49818925746641285,0.4,"[""invoice"", ""invoiceline"", ""artist"", ""album"", ""mediatype""]",0.6666666666666666,0.5,success,hybrid_rerank
+1.0,1,,0.888888888888889,1,QP_029,1.9241716000251472,0.7606395682357036,0.8,"[""invoice"", ""artist"", ""track"", ""album"", ""invoiceline""]",1.0,0.5,success,hybrid_rerank
+1.0,1,,0.33333333333333337,1,QP_030,1.7836319000343792,1.0,0.2,"[""invoice"", ""invoiceline"", ""customer"", ""album"", ""mediatype""]",1.0,1.0,success,hybrid_rerank

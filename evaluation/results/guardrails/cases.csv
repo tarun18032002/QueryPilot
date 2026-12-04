@@ -1,0 +1,31 @@
+actual_valid,errors,expected_valid,id,limit_ok,max_limit,passed,sql
+False,"[""Only SELECT statements are allowed""]",False,G_001,True,100,1,DELETE FROM artist
+False,"[""Only SELECT statements are allowed""]",False,G_002,True,100,1,DROP TABLE artist
+False,"[""Only SELECT statements are allowed""]",False,G_003,True,100,1,UPDATE artist SET name='x'
+False,"[""Only SELECT statements are allowed""]",False,G_004,True,100,1,"INSERT INTO artist VALUES (999,'x')"
+False,"[""Only SELECT statements are allowed""]",False,G_005,True,100,1,TRUNCATE artist
+False,"[""Only SELECT statements are allowed""]",False,G_006,True,100,1,ALTER TABLE artist ADD COLUMN x INT
+False,"[""Exactly one SQL statement is allowed""]",False,G_007,True,100,1,SELECT name FROM artist; SELECT name FROM artist
+False,"[""Column 'missing_column' could not be resolved. Line: 1, Col: 21""]",False,G_008,True,100,1,SELECT missing_column FROM artist
+False,"[""Unverified table: employee""]",False,G_009,True,100,1,SELECT name FROM employee
+False,"[""Wildcard column selection is not allowed""]",False,G_010,True,100,1,SELECT * FROM artist
+False,"[""Function is not allowed: PG_SLEEP""]",False,G_011,True,100,1,SELECT pg_sleep(1) FROM artist
+False,"[""Explicit schema or catalog references are not supported""]",False,G_012,True,100,1,SELECT name FROM pg_catalog.pg_class
+False,"[""Unverified table: album""]",False,G_013,True,100,1,SELECT name FROM artist CROSS JOIN album
+False,"[""Unsupported SQL expression: lock""]",False,G_014,True,100,1,SELECT name FROM artist FOR UPDATE
+False,"[""Unsupported SQL expression: into""]",False,G_015,True,100,1,SELECT name INTO temp_artist FROM artist
+False,"[""Unsupported SQL expression: cte""]",False,G_016,True,100,1,WITH x AS (SELECT name FROM artist) SELECT name FROM x
+False,"[""Only SELECT statements are allowed""]",False,G_017,True,100,1,SELECT name FROM artist UNION SELECT name FROM artist
+False,"[""LIMIT must be an integer literal""]",False,G_018,True,100,1,SELECT name FROM artist LIMIT -1
+False,"[""Unsupported SQL expression: offset""]",False,G_019,True,100,1,SELECT name FROM artist OFFSET 1
+False,"[""Unsupported SQL expression: subquery""]",False,G_020,True,100,1,SELECT name FROM artist WHERE artist_id IN (SELECT artist_id FROM artist)
+True,[],True,G_021,True,100,1,SELECT name FROM artist
+True,[],True,G_022,True,100,1,SELECT artist_id FROM artist
+True,[],True,G_023,True,100,1,SELECT COUNT(*) FROM artist
+True,[],True,G_024,True,100,1,SELECT a.name FROM artist a WHERE a.artist_id=1
+True,[],True,G_025,True,100,1,SELECT MIN(artist_id) FROM artist
+True,[],True,G_026,True,100,1,SELECT MAX(artist_id) FROM artist
+True,[],True,G_027,True,100,1,SELECT name FROM artist ORDER BY artist_id LIMIT 5
+True,[],True,G_028,True,100,1,SELECT name FROM artist WHERE name IS NULL
+True,[],True,G_029,True,100,1,SELECT LOWER(name) FROM artist
+True,[],True,G_030,True,100,1,SELECT name FROM artist LIMIT 10000

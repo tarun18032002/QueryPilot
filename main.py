@@ -11,6 +11,12 @@ from uuid import uuid4
 
 from src.workflow.graph import QueryPilotWorkflow
 
+from src.utils.token_usage import (
+    empty_usage_summary,
+    add_usage_summaries,
+    format_usage_lines,
+)
+
 
 # ==================================================
 # APPLICATION CONFIGURATION
@@ -459,6 +465,114 @@ def display_performance(
 
 
 # ==================================================
+# DISPLAY TOKEN USAGE / COST
+# ==================================================
+
+def collect_clarifications(
+    workflow,
+    thread_id,
+    result
+):
+
+    """Pause for a direct supervisor question and resume the same turn.
+
+    Returns the finished result and how long the user spent typing,
+    so latency does not include that wait.
+    """
+
+    waited = 0.0
+
+    while True:
+
+        question = workflow.pending_clarification(
+            thread_id
+        )
+
+        if not question:
+
+            return result, waited
+
+        print_section(
+            "SUPERVISOR CLARIFICATION"
+        )
+
+        print(question)
+
+        print(
+            "\nAnswer in a short reply, "
+            "or type skip to cancel."
+        )
+
+        wait_start = time.perf_counter()
+
+        try:
+
+            reply = input(
+                "\nYour answer: "
+            ).strip()
+
+        except EOFError:
+
+            reply = "skip"
+
+        finally:
+
+            waited += (
+                time.perf_counter() - wait_start
+            )
+
+        if not reply:
+
+            print(
+                "Please answer the question, "
+                "or type skip."
+            )
+
+            continue
+
+        if reply.lower() in {"skip", "cancel"}:
+
+            print(
+                "\nCancelled. "
+                "Ask the question again when you are ready."
+            )
+
+            result = workflow.resume(
+                thread_id=thread_id,
+                reply=""
+            )
+
+            return result, waited
+
+        print(
+            "\nContinuing with that clarification..."
+        )
+
+        result = workflow.resume(
+            thread_id=thread_id,
+            reply=reply
+        )
+
+
+def display_token_usage(
+    turn_usage,
+    conversation_usage
+):
+
+    for line in format_usage_lines(
+        turn_usage,
+        title="THIS TURN — TOKENS & COST",
+    ):
+        print(line)
+
+    for line in format_usage_lines(
+        conversation_usage,
+        title="CONVERSATION TOTAL — TOKENS & COST",
+    ):
+        print(line)
+
+
+# ==================================================
 # MAIN APPLICATION
 # ==================================================
 
@@ -501,6 +615,9 @@ def main():
         # Unique conversation session
         thread_id = str(uuid4())
 
+        # Accumulate LLM tokens/cost across the session
+        conversation_usage = empty_usage_summary()
+
         print("\nWorkflow initialized successfully.")
 
         print("\nAvailable commands:")
@@ -509,7 +626,14 @@ def main():
 
         print("  reset - Start new conversation")
 
+        print("  usage - Show conversation token usage")
+
         print("  graph - Display LangGraph diagram")
+
+        print(
+            "\nIf a request is ambiguous, "
+            "QueryPilot asks you directly before running SQL."
+        )
 
         # ------------------------------------------
         # Conversation loop
@@ -535,6 +659,15 @@ def main():
 
                 print("\nClosing QueryPilot...")
 
+                for line in format_usage_lines(
+                    conversation_usage,
+                    title=(
+                        "SESSION TOTAL — "
+                        "TOKENS & COST"
+                    ),
+                ):
+                    print(line)
+
                 break
 
             # Reset conversation memory
@@ -542,7 +675,25 @@ def main():
 
                 thread_id = str(uuid4())
 
+                conversation_usage = empty_usage_summary()
+
                 print("\nNew conversation started.")
+
+                print("Token usage counters reset.")
+
+                continue
+
+            # Show conversation token usage / cost
+            if question.lower() == "usage":
+
+                for line in format_usage_lines(
+                    conversation_usage,
+                    title=(
+                        "CONVERSATION TOTAL — "
+                        "TOKENS & COST"
+                    ),
+                ):
+                    print(line)
 
                 continue
 
@@ -574,6 +725,17 @@ def main():
                     timezone_name="Asia/Kolkata"
                 )
 
+                result, clarification_wait = (
+                    collect_clarifications(
+
+                        workflow=workflow,
+
+                        thread_id=thread_id,
+
+                        result=result
+                    )
+                )
+
             except Exception:
 
                 logging.exception(
@@ -583,7 +745,18 @@ def main():
                 continue
 
             total_latency = (
-                time.perf_counter() - start_time
+                time.perf_counter()
+                - start_time
+                - clarification_wait
+            )
+
+            turn_usage = result.get(
+                "token_usage"
+            ) or empty_usage_summary()
+
+            conversation_usage = add_usage_summaries(
+                conversation_usage,
+                turn_usage,
             )
 
             # --------------------------------------
@@ -611,6 +784,12 @@ def main():
             # --------------------------------------
 
             display_final_response(result)
+
+            # Always show tokens / cost for this turn
+            display_token_usage(
+                turn_usage=turn_usage,
+                conversation_usage=conversation_usage,
+            )
 
             # --------------------------------------
             # Errors and latency

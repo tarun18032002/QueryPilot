@@ -10,13 +10,28 @@ from langgraph.checkpoint.memory import (
     InMemorySaver
 )
 
+from langgraph.types import (
+    Command,
+    interrupt
+)
+
 from src.workflow.state import QueryPilotState
 
 from src.config import (
     LLM_MODEL,
     REASONING_EFFORT,
+    MAX_CLARIFICATION_ROUNDS,
     MAX_RETRIEVAL_RETRIES,
-    MAX_RESULT_ROWS
+    MAX_RESULT_ROWS,
+    MAX_SQL_RETRIES,
+    LLM_INPUT_COST_PER_1M,
+    LLM_OUTPUT_COST_PER_1M,
+    LLM_CACHED_INPUT_COST_PER_1M,
+)
+
+from src.utils.token_usage import (
+    add_usage_summaries,
+    summarize_usage
 )
 
 # Change this import to the module containing
@@ -44,6 +59,9 @@ class QueryPilotWorkflow:
         )
 
         self.max_retries = MAX_RETRIEVAL_RETRIES
+        self.max_sql_retries = MAX_SQL_RETRIES
+        self.max_clarifications = MAX_CLARIFICATION_ROUNDS
+        self._turn_usage = {}
         self.retrieval_only = retrieval_only
         self.allowed_tables = allowed_tables
         self.database = None
@@ -223,6 +241,10 @@ class QueryPilotWorkflow:
                 "routing_reason"
             ],
 
+            "clarification_question": (
+                output.get("understanding") or {}
+            ).get("clarification_question"),
+
             "status": "supervisor_completed"
         }
 
@@ -340,10 +362,14 @@ class QueryPilotWorkflow:
 
             attempted_queries=state.get(
                 "attempted_queries", []
+            ),
+
+            missing_information=state.get(
+                "missing_information", []
             )
         )
 
-        return {
+        updates = {
 
             "query_plan": plan.model_dump(
                 mode="json"
@@ -362,6 +388,19 @@ class QueryPilotWorkflow:
             "status": "planning_completed"
         }
 
+        # Surface planner clarification to the same
+        # field used by ask_clarification.
+        if (
+            plan.requires_clarification
+            and plan.clarification_question
+        ):
+
+            updates["clarification_question"] = (
+                plan.clarification_question
+            )
+
+        return updates
+
     # =======================================
     # NODE 5 — PREPARE CORRECTIVE RETRIEVAL
     # =======================================
@@ -372,11 +411,37 @@ class QueryPilotWorkflow:
         state: QueryPilotState
     ):
 
+        attempted = {
+
+            " ".join(query.lower().split())
+
+            for query in state.get(
+                "attempted_queries", []
+            )
+        }
+
+        # Only re-run queries that have not already
+        # been attempted in this turn.
+        retrieval_queries = [
+
+            query
+
+            for query in state.get(
+                "additional_queries", []
+            )
+
+            if (
+                query.strip()
+
+                and " ".join(
+                    query.lower().split()
+                ) not in attempted
+            )
+        ]
+
         return {
 
-            "retrieval_queries": state[
-                "additional_queries"
-            ],
+            "retrieval_queries": retrieval_queries,
 
             "retrieval_retry_count": (
 
@@ -400,6 +465,10 @@ class QueryPilotWorkflow:
         self,
         state: QueryPilotState
     ):
+        retry_count = state.get(
+        "sql_retry_count", 0
+    )
+
 
         result = self.sql_agent.run(
 
@@ -407,7 +476,13 @@ class QueryPilotWorkflow:
 
             query_plan=state["query_plan"],
 
-            live_schema=state["live_schema"]
+            live_schema=state["live_schema"],
+
+            previous_sql=state.get("previous_sql", ""),
+
+            validation_errors=state.get("validation_errors", []),
+
+            retry_count=retry_count
         )
 
         return {
@@ -415,6 +490,10 @@ class QueryPilotWorkflow:
             "generated_sql": result.sql,
 
             "sql_explanation": result.explanation,
+
+            "validated_sql": "",
+
+            "sql_is_valid": False,
 
             "status": "sql_generated"
         }
@@ -438,23 +517,44 @@ class QueryPilotWorkflow:
             live_schema=state["live_schema"]
         )
 
+        sql_attempts = list(
+            state.get("sql_attempts", [])
+        )
+
+        sql_attempts.append({
+
+            "attempt": (
+                state.get("sql_retry_count", 0) + 1
+            ),
+
+            "sql": state["generated_sql"],
+
+            "is_valid": result["is_valid"],
+
+            "errors": result["errors"],
+
+            "validated_sql": result.get("sql")
+        })
+
         return {
 
-            "validated_sql": result["sql"] or "",
+        "validated_sql": result["sql"] or "",
 
-            "sql_is_valid": result["is_valid"],
+        "sql_is_valid": result["is_valid"],
 
-            "validation_errors": result["errors"],
+        "validation_errors": result["errors"],
 
-            "status": (
+        "sql_attempts": sql_attempts,
 
-                "sql_validated"
+        "status": (
 
-                if result["is_valid"]
+            "sql_validated"
 
-                else "sql_rejected"
-            )
-        }
+            if result["is_valid"]
+
+            else "sql_rejected"
+        )
+    }
 
     # =======================================
     # NODE 8 — SQL EXECUTION
@@ -576,6 +676,27 @@ class QueryPilotWorkflow:
         )
 
         action = state.get("next_action")
+
+        if action == "REJECT_PROHIBITED":
+
+            ambiguities = understanding.get(
+                "ambiguities", []
+            )
+
+            answer = " ".join(
+                str(item) for item in ambiguities
+            ) or state.get("routing_reason") or (
+                "That operation is not allowed. "
+                "I can only answer questions by reading data."
+            )
+
+            return {
+
+                "answer": str(answer),
+
+                "status": "prohibited"
+            }
+
         answer = understanding.get("clarification_question")
         if action == "RETRIEVE_CONTEXT" and understanding.get("date_expression") and state.get("resolved_date_range") is None:
             return {"answer": "Please specify the requested date range more precisely.",
@@ -639,6 +760,310 @@ class QueryPilotWorkflow:
             "history": history
         }
 
+    
+    @timed_node
+    def prepare_sql_retry(self, state):
+
+        retry_count = (
+            state.get("sql_retry_count", 0) + 1
+        )
+
+        print(
+            f"\nPreparing SQL correction "
+            f"{retry_count}/{self.max_sql_retries}"
+        )
+
+        print(
+            "Validation errors:",
+            state.get("validation_errors", [])
+        )
+
+        return {
+
+            "previous_sql": state["generated_sql"],
+
+            "sql_retry_count": retry_count,
+
+            "validated_sql": "",
+
+            "sql_is_valid": False,
+
+            "status": "retrying_sql_generation"
+        }
+
+
+    # =======================================
+    # DIRECT CLARIFICATION
+    # Do not wrap this node with timed_node.
+    # interrupt() raises GraphInterrupt, and that
+    # decorator would turn the pause into an error.
+    # =======================================
+
+    @staticmethod
+    def clarification_question(state):
+
+        understanding = state.get("understanding") or {}
+
+        question = understanding.get(
+            "clarification_question"
+        )
+
+        if isinstance(question, str) and question.strip():
+
+            return " ".join(question.split())
+
+        query_plan = state.get("query_plan") or {}
+
+        plan_question = query_plan.get(
+            "clarification_question"
+        )
+
+        if (
+            isinstance(plan_question, str)
+            and plan_question.strip()
+        ):
+
+            return " ".join(plan_question.split())
+
+        date_expression = understanding.get(
+            "date_expression"
+        )
+
+        if (
+            date_expression
+            and state.get("resolved_date_range") is None
+        ):
+
+            return (
+                "Could you clarify the date range "
+                f"for '{date_expression}'?"
+            )
+
+        ambiguities = [
+
+            " ".join(str(item).split())
+
+            for item in (
+                understanding.get("ambiguities") or []
+            )
+
+            if str(item).strip()
+        ]
+
+        if ambiguities:
+
+            return " ".join(ambiguities)
+
+        reason = state.get("routing_reason")
+
+        if isinstance(reason, str) and reason.strip():
+
+            return " ".join(reason.split())
+
+        stored = state.get("clarification_question")
+
+        if isinstance(stored, str) and stored.strip():
+
+            return " ".join(stored.split())
+
+        return (
+            "Could you clarify what information you want?"
+        )
+
+    @staticmethod
+    def _with_clarification_context(
+        state,
+        question,
+        reply
+    ):
+
+        import json
+
+        note = json.dumps(
+
+            {
+                "supervisor_clarification": question,
+                "user_reply": reply
+            },
+
+            ensure_ascii=False
+        )
+
+        prior = state.get("conversation_context") or ""
+
+        if prior.strip():
+
+            return prior + "\n" + note
+
+        return note
+
+    def ask_clarification(
+        self,
+        state: QueryPilotState
+    ):
+
+        question = self.clarification_question(state)
+
+        count = state.get("clarification_count", 0)
+
+        if count >= self.max_clarifications:
+
+            return {
+
+                "clarification_question": question,
+
+                "answer": (
+                    f"{question}\n\n"
+                    "I still need a more specific answer "
+                    "before I can run this request."
+                ),
+
+                "response_table": None,
+
+                "status": "clarification_unresolved"
+            }
+
+        # Pauses the graph until the caller resumes
+        # with the user's reply.
+        reply = interrupt({
+
+            "clarification_question": question
+        })
+
+        reply = " ".join(str(reply or "").split())
+
+        if not reply:
+
+            return {
+
+                "clarification_question": question,
+
+                "answer": (
+                    "I need that detail before I can "
+                    "answer this request."
+                ),
+
+                "response_table": None,
+
+                "status": "clarification_cancelled"
+            }
+
+        original = (
+            state.get("original_user_query")
+            or state.get("user_query")
+            or ""
+        )
+
+        answers = list(
+            state.get("clarification_answers") or []
+        )
+
+        answers.append(reply)
+
+        clarified_query = "\n".join(
+
+            [original]
+
+            + [
+
+                f"User clarification {index}: {answer}"
+
+                for index, answer in enumerate(
+                    answers,
+                    start=1
+                )
+            ]
+        )
+
+        return {
+
+            "user_query": clarified_query,
+
+            "original_user_query": original,
+
+            "clarification_question": question,
+
+            "clarification_answer": reply,
+
+            "clarification_answers": answers,
+
+            "clarification_count": count + 1,
+
+            "conversation_context": (
+                self._with_clarification_context(
+                    state,
+                    question,
+                    reply
+                )
+            ),
+
+            "next_action": "",
+
+            "routing_reason": "",
+
+            "understanding": {},
+
+            "supervisor_output": {},
+
+            "complexity": "",
+
+            "resolved_date_range": None,
+
+            "retrieval_queries": [],
+
+            "attempted_queries": [],
+
+            "retrieved_documents": [],
+
+            "retrieval_retry_count": 0,
+
+            "live_schema": {},
+
+            "query_plan": {},
+
+            "is_sufficient": False,
+
+            "missing_information": [],
+
+            "additional_queries": [],
+
+            "generated_sql": "",
+
+            "sql_explanation": "",
+
+            "validated_sql": "",
+
+            "sql_is_valid": False,
+
+            "validation_errors": [],
+
+            "sql_retry_count": 0,
+
+            "previous_sql": "",
+
+            "sql_attempts": [],
+
+            "sql_result": {},
+
+            "response_data": {},
+
+            "response_table": None,
+
+            "answer": "",
+
+            "status": "clarification_received",
+
+            "error": ""
+        }
+
+    def route_after_clarification(self, state):
+
+        if state.get("status") == "clarification_received":
+
+            return "run_supervisor"
+
+        return "save_conversation"
+
     # =======================================
     # ROUTING FUNCTIONS
     # =======================================
@@ -648,6 +1073,10 @@ class QueryPilotWorkflow:
         if state.get("status") == "error":
 
             return "handle_failure"
+
+        if state.get("next_action") == "ASK_CLARIFICATION":
+
+            return "ask_clarification"
 
         if state.get("next_action") in self.retrieval_actions:
 
@@ -665,7 +1094,7 @@ class QueryPilotWorkflow:
         if state.get("next_action") == "RETRIEVE_CONTEXT":
             if (state.get("understanding", {}).get("date_expression")
                     and state.get("resolved_date_range") is None):
-                return "handle_other_action"
+                return "ask_clarification"
             return "inspect_database"
         return "handle_failure"
 
@@ -688,11 +1117,16 @@ class QueryPilotWorkflow:
 
             return "generate_sql"
 
-        if state.get(
-            "retrieval_retry_count", 0
-        ) >= self.max_retries:
+        query_plan = state.get("query_plan") or {}
 
-            return "handle_failure"
+        clarification_question = (
+            query_plan.get("clarification_question")
+            or state.get("clarification_question")
+        )
+
+        retries_exhausted = state.get(
+            "retrieval_retry_count", 0
+        ) >= self.max_retries
 
         attempted = {
 
@@ -720,23 +1154,80 @@ class QueryPilotWorkflow:
             )
         ]
 
-        if not additional_queries:
+        # Prefer another retrieval pass when the planner
+        # produced fresh additional queries.
+        if (
+            not retries_exhausted
+            and additional_queries
+        ):
+
+            return "prepare_retry"
+
+        # After retries (or when no new queries remain),
+        # ask the user if the planner raised a clarification.
+        if (
+            query_plan.get("requires_clarification")
+            and clarification_question
+        ):
+
+            return "ask_clarification"
+
+        if retries_exhausted or not additional_queries:
 
             return "handle_failure"
 
         return "prepare_retry"
 
+    
     def route_sql_validation(self, state):
 
-        if (
-            state.get("status") != "error"
+        # Unexpected internal error
 
-            and state.get("sql_is_valid")
-        ):
+        if state.get("status") == "error":
+
+            return "handle_failure"
+
+        # SQL passed validation
+
+        if state.get("sql_is_valid"):
 
             return "execute_sql"
 
-        return "handle_failure"
+        # Maximum retries reached
+
+        retry_count = state.get(
+            "sql_retry_count", 0
+        )
+
+        if retry_count >= self.max_sql_retries:
+
+            return "handle_failure"
+
+        # No useful validation feedback
+
+        if not state.get("validation_errors"):
+
+            return "handle_failure"
+
+        # Stop if SQL generation repeated the same
+        # rejected SQL without making progress
+
+        current_sql = state.get(
+            "generated_sql", ""
+        ).strip()
+
+        previous_sql = state.get(
+            "previous_sql", ""
+        ).strip()
+
+        if previous_sql and current_sql == previous_sql:
+
+            return "handle_failure"
+
+        # Prepare another SQL generation attempt
+
+        return "prepare_sql_retry"
+
 
     @staticmethod
     def route_error(state):
@@ -782,7 +1273,11 @@ class QueryPilotWorkflow:
 
             "handle_other_action": self.handle_other_action,
 
-            "save_conversation": self.save_conversation
+            "ask_clarification": self.ask_clarification,
+
+            "save_conversation": self.save_conversation,
+
+            "prepare_sql_retry": self.prepare_sql_retry,
         }
 
         for name, function in nodes.items():
@@ -807,6 +1302,8 @@ class QueryPilotWorkflow:
 
                 "retrieve_knowledge": "retrieve_knowledge",
 
+                "ask_clarification": "ask_clarification",
+
                 "handle_other_action": "handle_other_action",
 
                 "handle_failure": "handle_failure"
@@ -819,6 +1316,7 @@ class QueryPilotWorkflow:
             {
                 "inspect_database": "inspect_database",
                 "finish_retrieval": "finish_retrieval",
+                "ask_clarification": "ask_clarification",
                 "handle_other_action": "handle_other_action",
                 "handle_failure": "handle_failure"
             }
@@ -851,6 +1349,8 @@ class QueryPilotWorkflow:
                 "generate_sql": "generate_sql",
 
                 "prepare_retry": "prepare_retry",
+
+                "ask_clarification": "ask_clarification",
 
                 "handle_failure": "handle_failure"
             }
@@ -894,10 +1394,25 @@ class QueryPilotWorkflow:
 
                 "execute_sql": "execute_sql",
 
+                "prepare_sql_retry": "prepare_sql_retry",
+
                 "handle_failure": "handle_failure"
             }
         )
 
+        builder.add_conditional_edges(
+
+            "prepare_sql_retry",
+
+            self.route_error,
+
+            {
+
+                "continue": "generate_sql",
+
+                "failure": "handle_failure"
+            }
+        )
         builder.add_conditional_edges(
 
             "execute_sql",
@@ -940,6 +1455,20 @@ class QueryPilotWorkflow:
             "save_conversation"
         )
 
+        builder.add_conditional_edges(
+
+            "ask_clarification",
+
+            self.route_after_clarification,
+
+            {
+
+                "run_supervisor": "run_supervisor",
+
+                "save_conversation": "save_conversation"
+            }
+        )
+
         builder.add_edge(
 
             "save_conversation",
@@ -964,21 +1493,26 @@ class QueryPilotWorkflow:
 
         import json
 
-        config = {
-
-            "configurable": {
-
-                "thread_id": thread_id
-            },
-
-            "recursion_limit": (
-                25 + 5 * self.max_retries
-            )
-        }
+        config = self._run_config(thread_id)
 
         snapshot = self.graph.get_state(
             config
         )
+
+        # A previous turn can still be waiting on the user.
+        # Close it before starting a new question on this thread.
+        if snapshot.interrupts:
+
+            self.graph.invoke(
+
+                Command(resume=""),
+
+                config=config
+            )
+
+            snapshot = self.graph.get_state(
+                config
+            )
 
         history = snapshot.values.get(
             "history", []
@@ -995,6 +1529,16 @@ class QueryPilotWorkflow:
         initial_state = {
 
             "user_query": user_query,
+
+            "original_user_query": user_query,
+
+            "clarification_question": None,
+
+            "clarification_answer": "",
+
+            "clarification_answers": [],
+
+            "clarification_count": 0,
 
             "timezone_name": timezone_name,
 
@@ -1042,6 +1586,11 @@ class QueryPilotWorkflow:
 
             "validation_errors": [],
 
+            # SQL self-correction state
+            "sql_retry_count": 0,
+            "previous_sql": "",
+            "sql_attempts": [],
+
             "sql_result": {},
 
             "response_data": {},
@@ -1052,14 +1601,156 @@ class QueryPilotWorkflow:
 
             "timings": {},
 
+            "token_usage": {},
+
             "status": "started",
 
             "error": ""
         }
 
-        return self.graph.invoke(
+        from langchain_core.callbacks import (
+            get_usage_metadata_callback
+        )
 
-            initial_state,
+        with get_usage_metadata_callback() as cb:
 
-            config=config
+            result = self.graph.invoke(
+
+                initial_state,
+
+                config=config
+            )
+
+        return self._attach_token_usage(
+
+            result,
+
+            cb.usage_metadata,
+
+            thread_id,
+
+            accumulate=False
+        )
+
+    def _run_config(self, thread_id):
+
+        return {
+
+            "configurable": {
+
+                "thread_id": thread_id
+            },
+
+            "recursion_limit": (
+
+                25
+
+                + 5 * self.max_retries
+
+                + 4 * self.max_sql_retries
+
+                + 3 * self.max_clarifications
+            )
+        }
+
+    def _attach_token_usage(
+
+        self,
+
+        result,
+
+        usage_metadata,
+
+        thread_id,
+
+        accumulate
+    ):
+
+        summary = summarize_usage(
+
+            usage_metadata,
+
+            default_input_price_per_1m=(
+                LLM_INPUT_COST_PER_1M
+            ),
+
+            default_output_price_per_1m=(
+                LLM_OUTPUT_COST_PER_1M
+            ),
+
+            default_cached_input_price_per_1m=(
+                LLM_CACHED_INPUT_COST_PER_1M
+            ),
+        )
+
+        if accumulate:
+
+            summary = add_usage_summaries(
+
+                self._turn_usage.get(thread_id),
+
+                summary
+            )
+
+        self._turn_usage[thread_id] = summary
+
+        if isinstance(result, dict):
+
+            result["token_usage"] = summary
+
+        return result
+
+    def pending_clarification(self, thread_id):
+
+        snapshot = self.graph.get_state(
+
+            self._run_config(thread_id)
+        )
+
+        for item in snapshot.interrupts:
+
+            value = item.value
+
+            if isinstance(value, dict):
+
+                question = value.get(
+                    "clarification_question"
+                )
+
+                if question:
+
+                    return str(question)
+
+            elif isinstance(value, str) and value.strip():
+
+                return value.strip()
+
+        return None
+
+    def resume(self, thread_id, reply):
+
+        from langchain_core.callbacks import (
+            get_usage_metadata_callback
+        )
+
+        config = self._run_config(thread_id)
+
+        with get_usage_metadata_callback() as cb:
+
+            result = self.graph.invoke(
+
+                Command(resume=reply),
+
+                config=config
+            )
+
+        return self._attach_token_usage(
+
+            result,
+
+            cb.usage_metadata,
+
+            thread_id,
+
+            accumulate=True
         )

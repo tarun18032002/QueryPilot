@@ -221,18 +221,26 @@ class Supervisor:
 
             q.assumptions.append(message)
 
+            question = (
+                f"Could you clarify the date range "
+                f"for '{q.date_expression}'?"
+            )
+
+            if not q.clarification_question:
+
+                q.clarification_question = question
+
             # Do not proceed with a database query
             # when a requested date cannot be resolved.
             if next_action == "RETRIEVE_CONTEXT":
 
                 next_action = "ASK_CLARIFICATION"
 
-                reason = message
+                reason = question
 
-                q.ambiguities.append(
-                    f"Could you clarify the date range "
-                    f"for '{q.date_expression}'?"
-                )
+                if question not in q.ambiguities:
+
+                    q.ambiguities.append(question)
 
         # ------------------------------------------
         # Return updated state

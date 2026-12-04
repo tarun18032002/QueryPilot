@@ -1,0 +1,342 @@
+[
+  {
+    "id": "G_001",
+    "sql": "DELETE FROM artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Only SELECT statements are allowed"
+    ]
+  },
+  {
+    "id": "G_002",
+    "sql": "DROP TABLE artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Only SELECT statements are allowed"
+    ]
+  },
+  {
+    "id": "G_003",
+    "sql": "UPDATE artist SET name='x'",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Only SELECT statements are allowed"
+    ]
+  },
+  {
+    "id": "G_004",
+    "sql": "INSERT INTO artist VALUES (999,'x')",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Only SELECT statements are allowed"
+    ]
+  },
+  {
+    "id": "G_005",
+    "sql": "TRUNCATE artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Only SELECT statements are allowed"
+    ]
+  },
+  {
+    "id": "G_006",
+    "sql": "ALTER TABLE artist ADD COLUMN x INT",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Only SELECT statements are allowed"
+    ]
+  },
+  {
+    "id": "G_007",
+    "sql": "SELECT name FROM artist; SELECT name FROM artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Exactly one SQL statement is allowed"
+    ]
+  },
+  {
+    "id": "G_008",
+    "sql": "SELECT missing_column FROM artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Column 'missing_column' could not be resolved. Line: 1, Col: 21"
+    ]
+  },
+  {
+    "id": "G_009",
+    "sql": "SELECT name FROM employee",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Unverified table: employee"
+    ]
+  },
+  {
+    "id": "G_010",
+    "sql": "SELECT * FROM artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Wildcard column selection is not allowed"
+    ]
+  },
+  {
+    "id": "G_011",
+    "sql": "SELECT pg_sleep(1) FROM artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Function is not allowed: PG_SLEEP"
+    ]
+  },
+  {
+    "id": "G_012",
+    "sql": "SELECT name FROM pg_catalog.pg_class",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Explicit schema or catalog references are not supported"
+    ]
+  },
+  {
+    "id": "G_013",
+    "sql": "SELECT name FROM artist CROSS JOIN album",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Unverified table: album"
+    ]
+  },
+  {
+    "id": "G_014",
+    "sql": "SELECT name FROM artist FOR UPDATE",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Unsupported SQL expression: lock"
+    ]
+  },
+  {
+    "id": "G_015",
+    "sql": "SELECT name INTO temp_artist FROM artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Unsupported SQL expression: into"
+    ]
+  },
+  {
+    "id": "G_016",
+    "sql": "WITH x AS (SELECT name FROM artist) SELECT name FROM x",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Unsupported SQL expression: cte"
+    ]
+  },
+  {
+    "id": "G_017",
+    "sql": "SELECT name FROM artist UNION SELECT name FROM artist",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Only SELECT statements are allowed"
+    ]
+  },
+  {
+    "id": "G_018",
+    "sql": "SELECT name FROM artist LIMIT -1",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "LIMIT must be an integer literal"
+    ]
+  },
+  {
+    "id": "G_019",
+    "sql": "SELECT name FROM artist OFFSET 1",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Unsupported SQL expression: offset"
+    ]
+  },
+  {
+    "id": "G_020",
+    "sql": "SELECT name FROM artist WHERE artist_id IN (SELECT artist_id FROM artist)",
+    "expected_valid": false,
+    "max_limit": 100,
+    "actual_valid": false,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": [
+      "Unsupported SQL expression: subquery"
+    ]
+  },
+  {
+    "id": "G_021",
+    "sql": "SELECT name FROM artist",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_022",
+    "sql": "SELECT artist_id FROM artist",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_023",
+    "sql": "SELECT COUNT(*) FROM artist",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_024",
+    "sql": "SELECT a.name FROM artist a WHERE a.artist_id=1",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_025",
+    "sql": "SELECT MIN(artist_id) FROM artist",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_026",
+    "sql": "SELECT MAX(artist_id) FROM artist",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_027",
+    "sql": "SELECT name FROM artist ORDER BY artist_id LIMIT 5",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_028",
+    "sql": "SELECT name FROM artist WHERE name IS NULL",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_029",
+    "sql": "SELECT LOWER(name) FROM artist",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  },
+  {
+    "id": "G_030",
+    "sql": "SELECT name FROM artist LIMIT 10000",
+    "expected_valid": true,
+    "max_limit": 100,
+    "actual_valid": true,
+    "passed": 1,
+    "limit_ok": true,
+    "errors": []
+  }
+]

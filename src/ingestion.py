@@ -43,8 +43,10 @@ class IngestionPipeline:
         # CONFIGURATION
         # --------------------------------------------------
 
+        # Include table docs plus business rules,
+        # relationships, and SQL pattern guides.
         self.dataset_path = Path(
-            "dataset/chinook_rag_markdown/tables"
+            "dataset/chinook_rag_markdown"
         )
 
         self.collection_name = COLLECTION_NAME
@@ -159,6 +161,10 @@ class IngestionPipeline:
 
         for file_path in markdown_files:
 
+            # Skip corpus README; keep schema/business docs.
+            if file_path.name.lower() == "readme.md":
+                continue
+
             text = file_path.read_text(
                 encoding="utf-8-sig"
             )
@@ -169,6 +175,13 @@ class IngestionPipeline:
             relative_path = file_path.relative_to(
                 self.dataset_path
             ).as_posix()
+
+            # Table docs keep the table stem; guide docs
+            # use a stable non-table label for metadata.
+            if file_path.parent.name == "tables":
+                table_name = file_path.stem
+            else:
+                table_name = file_path.stem
 
             document = Document(
                 text=text,
@@ -183,7 +196,7 @@ class IngestionPipeline:
                 metadata={
                     "file_name": file_path.name,
                     "file_path": str(file_path),
-                    "table_name": file_path.stem
+                    "table_name": table_name
                 },
 
                 excluded_embed_metadata_keys=[

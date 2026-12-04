@@ -1,0 +1,188 @@
+{
+  "default": {
+    "cases": 30,
+    "metric_means": {
+      "latency": 0.654451100002431,
+      "candidate_recall": 1.0,
+      "precision": 0.25333333333333335,
+      "recall": 1.0,
+      "f1": 0.38955026455026454,
+      "hit": 1.0,
+      "rr": 0.9666666666666667,
+      "ndcg": 0.9678169387117254,
+      "complete": 1.0
+    },
+    "metric_denominators": {
+      "latency": 30,
+      "candidate_recall": 30,
+      "precision": 30,
+      "recall": 30,
+      "f1": 30,
+      "hit": 30,
+      "rr": 30,
+      "ndcg": 30,
+      "complete": 30
+    },
+    "p50_latency": 0.5875354000017978,
+    "p95_latency": 0.8028986999997869,
+    "reference_errors": 0,
+    "status_counts": {
+      "success": 30
+    }
+  },
+  "default_rerank": {
+    "cases": 30,
+    "metric_means": {
+      "latency": 1.6784342200010238,
+      "candidate_recall": 1.0,
+      "precision": 0.24000000000000002,
+      "recall": 0.9722222222222222,
+      "f1": 0.37169312169312174,
+      "hit": 1.0,
+      "rr": 0.788888888888889,
+      "ndcg": 0.8300543828744412,
+      "complete": 0.9333333333333333
+    },
+    "metric_denominators": {
+      "latency": 30,
+      "candidate_recall": 30,
+      "precision": 30,
+      "recall": 30,
+      "f1": 30,
+      "hit": 30,
+      "rr": 30,
+      "ndcg": 30,
+      "complete": 30
+    },
+    "p50_latency": 1.60172210005112,
+    "p95_latency": 2.228811000008136,
+    "reference_errors": 0,
+    "status_counts": {
+      "success": 30
+    }
+  },
+  "hybrid": {
+    "cases": 30,
+    "metric_means": {
+      "latency": 0.6229179933376144,
+      "candidate_recall": 1.0,
+      "precision": 0.25333333333333335,
+      "recall": 1.0,
+      "f1": 0.38955026455026454,
+      "hit": 1.0,
+      "rr": 0.9166666666666666,
+      "ndcg": 0.9363461577656891,
+      "complete": 1.0
+    },
+    "metric_denominators": {
+      "latency": 30,
+      "candidate_recall": 30,
+      "precision": 30,
+      "recall": 30,
+      "f1": 30,
+      "hit": 30,
+      "rr": 30,
+      "ndcg": 30,
+      "complete": 30
+    },
+    "p50_latency": 0.6019520999980159,
+    "p95_latency": 0.8079029999789782,
+    "reference_errors": 0,
+    "status_counts": {
+      "success": 30
+    }
+  },
+  "hybrid_rerank": {
+    "cases": 30,
+    "metric_means": {
+      "latency": 1.7201906433348388,
+      "candidate_recall": 1.0,
+      "precision": 0.24000000000000002,
+      "recall": 0.9722222222222222,
+      "f1": 0.37169312169312174,
+      "hit": 1.0,
+      "rr": 0.788888888888889,
+      "ndcg": 0.8300543828744412,
+      "complete": 0.9333333333333333
+    },
+    "metric_denominators": {
+      "latency": 30,
+      "candidate_recall": 30,
+      "precision": 30,
+      "recall": 30,
+      "f1": 30,
+      "hit": 30,
+      "rr": 30,
+      "ndcg": 30,
+      "complete": 30
+    },
+    "p50_latency": 1.7054221000289544,
+    "p95_latency": 1.9871595000149682,
+    "reference_errors": 0,
+    "status_counts": {
+      "success": 30
+    }
+  },
+  "sparse": {
+    "cases": 30,
+    "metric_means": {
+      "latency": 0.22352194666358022,
+      "candidate_recall": 1.0,
+      "precision": 0.25333333333333335,
+      "recall": 1.0,
+      "f1": 0.38955026455026454,
+      "hit": 1.0,
+      "rr": 0.8833333333333333,
+      "ndcg": 0.919241227509692,
+      "complete": 1.0
+    },
+    "metric_denominators": {
+      "latency": 30,
+      "candidate_recall": 30,
+      "precision": 30,
+      "recall": 30,
+      "f1": 30,
+      "hit": 30,
+      "rr": 30,
+      "ndcg": 30,
+      "complete": 30
+    },
+    "p50_latency": 0.20689689996652305,
+    "p95_latency": 0.298645899980329,
+    "reference_errors": 0,
+    "status_counts": {
+      "success": 30
+    }
+  },
+  "sparse_rerank": {
+    "cases": 30,
+    "metric_means": {
+      "latency": 1.3881758199965892,
+      "candidate_recall": 1.0,
+      "precision": 0.24000000000000002,
+      "recall": 0.9722222222222222,
+      "f1": 0.37169312169312174,
+      "hit": 1.0,
+      "rr": 0.8,
+      "ndcg": 0.8387830331125383,
+      "complete": 0.9333333333333333
+    },
+    "metric_denominators": {
+      "latency": 30,
+      "candidate_recall": 30,
+      "precision": 30,
+      "recall": 30,
+      "f1": 30,
+      "hit": 30,
+      "rr": 30,
+      "ndcg": 30,
+      "complete": 30
+    },
+    "p50_latency": 1.3906082999892533,
+    "p95_latency": 2.4981374999624677,
+    "reference_errors": 0,
+    "status_counts": {
+      "success": 30
+    }
+  }
+}

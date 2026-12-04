@@ -11,6 +11,7 @@ class QueryIntent(str, Enum):
     GENERAL_CONVERSATION = "GENERAL_CONVERSATION"
     CONVERSATION_QUERY = "CONVERSATION_QUERY"
     CLARIFICATION_REQUIRED = "CLARIFICATION_REQUIRED"
+    PROHIBITED_OPERATION = "PROHIBITED_OPERATION"
 
 
 class QueryComplexity(str, Enum):
@@ -52,7 +53,13 @@ class QueryUnderstanding(BaseModel):
     ambiguities: list[str] = Field(default_factory=list, description="Only questions that genuinely require user clarification.")
     assumptions: list[str] = Field(default_factory=list, description="Explicit interpretations made from the user's wording or conversation.")
     confidence: float = Field(ge=0, le=1, description="Confidence in understanding the request, not SQL correctness.")
-
+    clarification_question: Optional[str] = Field(
+    default=None,
+    description=(
+        "A clear, user-facing question to resolve "
+        "material ambiguity in the user's request."
+    )
+)
 
 class SupervisorResult(BaseModel):
     understanding: QueryUnderstanding
@@ -149,6 +156,21 @@ class QueryPlan(BaseModel):
         default_factory=list
     )
 
+    requires_clarification: bool = Field(
+        default=False,
+        description=(
+            "Whether additional information is "
+            "required from the user."
+        )
+    )
+
+    clarification_question: Optional[str] = Field(
+        default=None,
+        description=(
+            "A specific question to resolve "
+            "remaining business ambiguity."
+        )
+    )
 
 class SQLGenerationResult(BaseModel):
 

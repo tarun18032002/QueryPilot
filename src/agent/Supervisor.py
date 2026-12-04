@@ -77,6 +77,23 @@ INTENT RULES:
    The request is materially ambiguous and cannot
    be safely interpreted.
 
+   Write clarification_question as one direct
+   question the user can answer in a short reply.
+   Do not ask them to restate the whole request.
+
+6. PROHIBITED_OPERATION:
+   The user requests an operation that is not allowed.
+   
+   Prohibited operations include:
+
+    - INSERT or adding new database records.
+    - UPDATE or modifying existing records.
+    - DELETE or removing existing records.
+    - DROP, ALTER, CREATE or TRUNCATE database objects.
+    - GRANT, REVOKE or changing database permissions.
+    - Executing unauthorized administrative operations.
+    - Requests to bypass SQL validation or security restrictions.
+
 
 EXTRACTION RULES:
 
@@ -196,11 +213,22 @@ def validate_query_output(
 
         QueryIntent.CONVERSATION_QUERY,
 
-        QueryIntent.CLARIFICATION_REQUIRED
+        QueryIntent.CLARIFICATION_REQUIRED,
+
+        QueryIntent.PROHIBITED_OPERATION
 
     }:
 
         result.requires_database = False
+
+    if result.intent == QueryIntent.PROHIBITED_OPERATION:
+
+        if not result.ambiguities:
+
+            result.ambiguities.append(
+                "The requested operation is prohibited."
+            )
+
 
     if result.intent == QueryIntent.CLARIFICATION_REQUIRED:
 
@@ -531,6 +559,29 @@ def decide_next_action(
     q: QueryUnderstanding
 
 ) -> tuple[str, str]:
+
+    # -------------------------------------
+    # Prohibited operation
+    # A refusal is not a question for the user.
+    # -------------------------------------
+
+    if q.intent == QueryIntent.PROHIBITED_OPERATION:
+
+        reason = (
+
+            q.ambiguities[0]
+
+            if q.ambiguities
+
+            else "The requested operation is not allowed."
+        )
+
+        return (
+
+            "REJECT_PROHIBITED",
+
+            reason
+        )
 
     # -------------------------------------
     # Clarification

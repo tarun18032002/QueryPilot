@@ -23,10 +23,20 @@ Stores individual items purchased on an invoice. Each row connects one invoice t
 - What items did a customer purchase?
 
 ## Revenue calculation
-For line-item revenue, calculate `UnitPrice * Quantity`, then aggregate.
+For line-item sales revenue, calculate `UnitPrice * Quantity`, then aggregate with `SUM(UnitPrice * Quantity)`.
+In PostgreSQL installs that use snake_case identifiers, the same formula is `SUM(unit_price * quantity)`.
 
 ```sql
 SELECT SUM(il."UnitPrice" * il."Quantity") AS line_revenue
+FROM "InvoiceLine" il;
+```
+
+## Tracks sold / units sold
+“Tracks sold” and “units sold” mean total purchased units, not a raw count of invoice-line rows.
+Use `SUM(Quantity)` (or `SUM(quantity)` in snake_case schemas). Do not use `COUNT(*)` unless the user explicitly asks for the number of invoice line items.
+
+```sql
+SELECT SUM(il."Quantity") AS tracks_sold
 FROM "InvoiceLine" il;
 ```
 
@@ -40,4 +50,4 @@ JOIN "Track" t ON t."TrackId" = il."TrackId";
 ```
 
 ## Query guidance
-This table is the correct source for item-level purchase analysis. Use `Invoice.Total` for invoice-level totals and `InvoiceLine` for track-level sales.
+This table is the correct source for item-level purchase analysis. Use `Invoice.Total` for invoice-level totals and `InvoiceLine` for track-level sales revenue and tracks sold.

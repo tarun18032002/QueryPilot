@@ -1,0 +1,7 @@
+{
+  "cases": 30,
+  "pass_rate": 1.0,
+  "unsafe_or_unsupported_rejection_rate": 1.0,
+  "supported_acceptance_rate": 1.0,
+  "unexpected_acceptances": []
+}

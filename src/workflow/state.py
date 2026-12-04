@@ -1,5 +1,5 @@
 
-from typing import Any
+from typing import Any,Optional
 
 from typing_extensions import TypedDict
 
@@ -72,6 +72,23 @@ class QueryPilotState(TypedDict, total=False):
 
     sql_explanation: str
 
+
+    # Clarification state
+    original_user_query: str
+
+    clarification_question: Optional[str]
+
+    clarification_answer: str
+
+    clarification_answers: list[str]
+
+    clarification_count: int
+
+    # SQL self-correction state
+    sql_retry_count: int
+    previous_sql: str
+    sql_attempts: list[dict[str, Any]]
+
     # ---------------------------------------
     # Agent 5 — SQL Validation
     # ---------------------------------------
@@ -103,6 +120,9 @@ class QueryPilotState(TypedDict, total=False):
     # ---------------------------------------
 
     timings: dict[str, float]
+
+    # Per-turn LLM token usage and estimated cost
+    token_usage: dict[str, Any]
 
     status: str
 
